@@ -517,7 +517,6 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
 /* =================== v8b: revisão UX ronda 1 =================== */
 .kstrip{pointer-events:auto}
 .pin text:not(.num){pointer-events:auto;cursor:pointer}
-.pin .hit{r:14px}
 .stops li{grid-template-columns:26px minmax(0,1fr) auto auto;column-gap:8px}
 .stops .nm{overflow-wrap:anywhere;min-width:0}
 .stops .nights{gap:4px}
@@ -566,3 +565,60 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
 .check{min-height:28px}
 .check input{width:20px;height:20px}
 .isle-clip{-webkit-clip-path:url(#isleClip)}
+:lang(si) .vnote b{font-style:normal}
+
+/* =================== v9: revisão ronda 2 =================== */
+html,body{overflow-x:clip}
+@media (max-width:860px){
+  .rev-score{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .score{min-width:0;grid-template-columns:auto minmax(0,1fr)}
+  .score .stars,.score .dots{font-size:.75rem}
+  #sendPlan.disabled{position:static;box-shadow:none}
+}
+@media (max-width:380px){.rev-score{grid-template-columns:1fr}}
+@media (max-width:860px) and (max-height:640px){#sendPlan{position:static}}
+.stops .nights .u{min-width:4.6em;text-align:left}
+.stops .ds{background:none;border:0;padding:0;font:inherit;text-align:left;color:var(--ink-2);font-size:.8rem;line-height:1.4}
+@media (max-width:1180px){.map-box #map{max-height:calc(100vh - 76px - var(--sh) - 290px)}}
+.rev.open .more{display:block}
+.rev .more .m2,.rev.open .more .m1{display:none}
+.rev.open .more .m2{display:inline}
+.rev:not(.clamped):not(.open) .more{display:none}
+
+/* =================== v9b: design ronda 2 =================== */
+/* leão da bandeira: marca de água nas Perguntas (margem lateral), não no contacto */
+.contact::before{content:none}
+.faq{position:relative}
+.faq::before{content:"";position:absolute;right:-330px;top:40px;width:270px;aspect-ratio:386.7/426.6;background:var(--tea);-webkit-mask:url(../images/lk-lion.svg) center/contain no-repeat;mask:url(../images/lk-lion.svg) center/contain no-repeat;opacity:.08;pointer-events:none}
+.faq>*{position:relative}
+@media (max-width:1300px){.faq::before{right:-250px;width:220px}}
+@media (max-width:1100px){.faq::before{right:-10px;top:10px;width:150px;opacity:.07}}
+/* carrinha: setas desenhadas à mão, diferentes, a apontar para a foto */
+.van-stage{gap:0 56px}
+.vnote{position:relative}
+.vnote .arr{position:absolute;width:118px;height:59px;stroke:var(--cinnamon-ink);stroke-width:1.6;opacity:.85;margin:0;z-index:2}
+.vnote.l .arr{right:-112px;top:-10px;margin:0}
+.vnote.r .arr{left:-112px;top:-10px;margin:0}
+.v2 .arr,.v4 .arr{top:-26px}
+@media (max-width:860px){
+  .vnote .arr{display:none}
+  .van-stage{row-gap:22px}
+  .v1,.v3{border-top:1px solid #9a452133;padding-top:16px}
+  .vnote.r .arr{transform:none}
+}
+/* textos sem palavras órfãs */
+.sub,.contact p,.van-head .sub,.theme-note{text-wrap:balance}
+/* contacto: ritmo igual entre linhas */
+.contact-list li{min-height:36px;display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+.contact-list a{padding:0}
+/* ideias de rota no telemóvel: grelha de 2 */
+@media (max-width:480px){
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .presets .chip{white-space:normal;padding:10px 8px;line-height:1.25}
+  .presets .chip:last-child{grid-column:1/-1}
+}
+@media (max-width:430px){.isle-img{height:min(34svh,290px)}}
+.chip small{font:inherit;font-weight:500}
+.chip small::before{content:"· "}
+@media (max-width:480px){.chip small{display:block;font-size:.8rem;opacity:.85}.chip small::before{content:none}}
+@media (min-width:1101px){.faq::before{right:calc((820px - 100vw)/2 + 40px);width:min(240px,calc((100vw - 820px)/2 - 80px));top:60px}}

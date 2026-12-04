@@ -30,16 +30,16 @@
     REVIEWS.forEach(function (r) {
       var a = document.createElement('article');
       a.className = 'rev reveal';
-      a.tabIndex = 0;
-      a.lang = 'en';
+      a.tabIndex = 0; a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false');
       a.innerHTML =
         '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
         (r.t ? '<h3></h3>' : '') + '<p></p>' +
         '<div class="meta"><span class="who"></span><span><span class="src ' + r.s + '">' + SRC[r.s] + '</span> · ' + r.d + '</span></div>';
       if (r.t) a.querySelector('h3').textContent = r.t;
       a.querySelector('p').textContent = '“' + r.p + '”';
+      a.querySelector('p').lang = 'en'; if (r.t) a.querySelector('h3').lang = 'en';
       a.querySelector('.who').textContent = r.n;
-      var mo = document.createElement('span'); mo.className = 'more'; mo.setAttribute('data-i18n', 'rev.more'); a.insertBefore(mo, a.querySelector('.meta'));
+      var mo = document.createElement('span'); mo.className = 'more'; mo.innerHTML = '<span class="m1" data-i18n="rev.more"></span><span class="m2" data-i18n="rev.less"></span>'; a.insertBefore(mo, a.querySelector('.meta'));
       box.appendChild(a);
     });
   }
@@ -78,6 +78,7 @@
   var theme = null;         // ideia de rota escolhida (enquanto não for alterada)
   var lastPlace = null;     // último lugar tocado no mapa (nota por baixo do mapa)
   var lastAct = 'added';
+  var openDs = {};
   var route = [];           // [{id, nights}]
   var SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -93,13 +94,13 @@
     Object.keys(P).forEach(function (id) {
       var p = P[id];
       var pin = el('g', { 'class': 'pin' + (p.base ? ' base' : ''), 'data-id': id, tabindex: p.base ? -1 : 0, role: p.base ? 'img' : 'button', 'aria-label': p.n }, g);
-      el('circle', { 'class': 'hit', cx: p.x, cy: p.y, r: 14 }, pin);
+      el('circle', { 'class': 'hit', cx: p.x, cy: p.y, r: (id === 'sigiriya' || id === 'dambulla') ? 9 : 14 }, pin);
       el('circle', { 'class': 'dot', cx: p.x, cy: p.y, r: p.base ? 5.5 : 4.2 }, pin);
       if (p.base) {
         var t = el('text', { x: p.x + 1, y: p.y + 14 }, pin); t.textContent = '✈ BIA';
         return;
       }
-      var num = el('text', { 'class': 'num', x: p.x, y: p.y + .3 }, pin);
+      var num = el('text', { 'class': 'num', x: p.x, y: p.y + .3, 'aria-hidden': 'true' }, pin);
       var dx = 7, a = p.a || 'r', tx = p.x + dx, ty = p.y + 3, anchor = 'start';
       if (a === 'l') { tx = p.x - dx; anchor = 'end'; }
       if (a === 't') { tx = p.x; ty = p.y - 8; anchor = 'middle'; }
@@ -170,16 +171,18 @@
     ol.innerHTML = '';
     route.forEach(function (r, i) {
       var li = document.createElement('li');
-      li.innerHTML = '<span class="nm"></span><span class="nights"><button type="button" aria-label="−">−</button><b></b><span class="u"></span><button type="button" aria-label="+">+</button></span><button type="button" class="rm">✕</button><span class="ds"></span>';
+      li.innerHTML = '<span class="nm"></span><span class="nights"><button type="button" aria-label="−">−</button><b></b><span class="u"></span><button type="button" aria-label="+">+</button></span><button type="button" class="rm">✕</button><button type="button" class="ds" aria-expanded="false"></button>';
       li.querySelector('.nm').textContent = P[r.id].n;
       li.querySelector('.ds').textContent = T('pl.' + r.id);
-      li.querySelector('.ds').onclick = function () { li.classList.toggle('open'); };
+      var ds = li.querySelector('.ds');
+      if (openDs[r.id]) { li.classList.add('open'); ds.setAttribute('aria-expanded', 'true'); }
+      ds.onclick = function () { openDs[r.id] = !openDs[r.id]; li.classList.toggle('open', !!openDs[r.id]); ds.setAttribute('aria-expanded', !!openDs[r.id]); };
       li.querySelector('b').textContent = r.nights || '';
       li.querySelector('.u').textContent = r.nights === 0 ? T('plan.visit') : (r.nights === 1 ? T('plan.night') : T('plan.nights'));
       var bs = li.querySelectorAll('.nights button');
       bs[0].setAttribute('aria-label', T('plan.less') + ' ' + P[r.id].n); bs[1].setAttribute('aria-label', T('plan.more') + ' ' + P[r.id].n);
-      bs[0].onclick = function () { r.nights = Math.max(0, r.nights - 1); renderPlan(false); };
-      bs[1].onclick = function () { r.nights = Math.min(14, r.nights + 1); renderPlan(false); };
+      bs[0].onclick = function () { theme = null; r.nights = Math.max(0, r.nights - 1); renderPlan(false); };
+      bs[1].onclick = function () { theme = null; r.nights = Math.min(14, r.nights + 1); renderPlan(false); };
       var rm = li.querySelector('.rm'); rm.setAttribute('aria-label', T('plan.remove') + ' ' + P[r.id].n);
       rm.onclick = function () { theme = null; if (lastPlace === r.id) lastPlace = null; route.splice(i, 1); renderPlan(true); };
       ol.appendChild(li);
@@ -222,7 +225,7 @@
     var air = document.getElementById('pAirport').checked;
     var lines = ['Hi Kan! I found you through your website.', 'I would like to travel around Sri Lanka with you:', '',
       '- Arrival: ' + fmtDate(document.getElementById('pDate').value),
-      '- Travellers: ' + (document.getElementById('pPeople').value || '?'), '',
+      '- Travellers: ' + (document.getElementById('pPeople').value || 'not sure yet'), '',
       'My route' + (air ? ' (from the airport)' : '') + ':'];
     if (theme) lines.splice(lines.length - 1, 0, 'Route idea: ' + I18N.en['th.' + theme], '');
     route.forEach(function (r, i) {
@@ -230,7 +233,7 @@
     });
     if (air) lines.push('-> Back to the airport');
     lines.push('', 'Total: ' + n + ' nights / ' + (n + 1) + ' days', '', 'Could you send me your advice and a price? Thank you!');
-    if (lang !== 'en') lines.push('(I speak ' + LANG_NAME[lang] + ')');
+    if (lang !== 'en') lines.push('(My language is ' + LANG_NAME[lang] + ', but English is fine.)');
     return lines.join('\n');
   }
 
@@ -242,7 +245,7 @@
       airport: 'Hi Kan! I found you through your website. I need an airport transfer.\nFlight & date/time: \nFrom/To: \nPeople & luggage: ',
       hello: 'Hi Kan! I found you through your website. I am planning a trip to Sri Lanka.\nDates: \nPeople: '
     }[kind || 'hello'];
-    if (lang !== 'en') m += '\n(I speak ' + LANG_NAME[lang] + ')';
+    if (lang !== 'en') m += '\n(My language is ' + LANG_NAME[lang] + ', but English is fine.)';
     return m;
   }
 
@@ -253,9 +256,10 @@
   /* ---------- Línguas ---------- */
   function setLang(l) {
     lang = LANGS.indexOf(l) >= 0 ? l : 'en';
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : lang;
     document.title = T('doc.title');
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.innerHTML = T(e.getAttribute('data-i18n')); });
+    document.querySelectorAll('.chip[data-preset]').forEach(function (c) { var t = c.textContent.split(' · '); if (t.length === 2) { c.innerHTML = '<span></span> <small></small>'; c.firstChild.textContent = t[0]; c.lastChild.textContent = t[1]; } });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (e) { e.alt = T(e.getAttribute('data-i18n-alt')); });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (e) { e.setAttribute('aria-label', T(e.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
@@ -326,10 +330,10 @@
 /* telemóvel: tocar numa opinião mostra o texto completo */
 document.addEventListener('click', function (e) {
   var r = e.target.closest && e.target.closest('.rev');
-  if (r && !e.target.closest('a')) r.classList.toggle('open');
+  if (r && !e.target.closest('a')) { r.classList.toggle('open'); r.setAttribute('aria-expanded', r.classList.contains('open')); }
 });
 document.addEventListener('keydown', function (e) {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('rev')) { e.preventDefault(); e.target.classList.toggle('open'); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('rev')) { e.preventDefault(); e.target.classList.toggle('open'); e.target.setAttribute('aria-expanded', e.target.classList.contains('open')); }
 });
 
 /* opiniões cortadas: mostrar "ler mais" só quando o texto não cabe */
@@ -343,4 +347,11 @@ document.addEventListener('keydown', function (e) {
   addEventListener('load', mark);
   addEventListener('resize', mark);
   document.addEventListener('kt-lang', function () { setTimeout(mark, 50); });
+})();
+
+/* secrets: só é foco de teclado quando desliza (telemóvel) */
+(function () {
+  var g = document.querySelector('.sec-grid'); if (!g) return;
+  function f() { if (g.scrollWidth > g.clientWidth + 2) g.tabIndex = 0; else g.removeAttribute('tabindex'); }
+  addEventListener('load', f); addEventListener('resize', f);
 })();
