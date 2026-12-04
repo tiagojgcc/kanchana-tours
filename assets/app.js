@@ -188,14 +188,14 @@
 
   function planMessage(n) {
     var air = document.getElementById('pAirport').checked;
-    var lines = ['Hi Kan! 👋 I found you on your website.', 'I would like to travel around Sri Lanka with you:', '',
-      '📅 Arrival: ' + fmtDate(document.getElementById('pDate').value),
-      '👥 Travellers: ' + (document.getElementById('pPeople').value || '?'), '',
-      '🗺️ My route' + (air ? ' (from the airport)' : '') + ':'];
+    var lines = ['Hi Kan! I found you on your website.', 'I would like to travel around Sri Lanka with you:', '',
+      '- Arrival: ' + fmtDate(document.getElementById('pDate').value),
+      '- Travellers: ' + (document.getElementById('pPeople').value || '?'), '',
+      'My route' + (air ? ' (from the airport)' : '') + ':'];
     route.forEach(function (r, i) {
       lines.push((i + 1) + '. ' + P[r.id].n + ' – ' + (r.nights === 0 ? 'visit' : r.nights + (r.nights === 1 ? ' night' : ' nights')));
     });
-    if (air) lines.push('✈️ Back to the airport');
+    if (air) lines.push('-> Back to the airport');
     lines.push('', 'Total: ' + n + ' nights / ' + (n + 1) + ' days', '', 'Could you send me your advice and a price? Thank you!');
     if (lang !== 'en') lines.push('(I speak ' + LANG_NAME[lang] + ')');
     return lines.join('\n');
@@ -205,9 +205,9 @@
 
   function simpleMsg(kind) {
     var m = {
-      day: 'Hi Kan! 👋 I found you on your website. I would like to ask about a day trip.\nDate: \nPick-up (hotel/town): \nPeople: \nWhere I would like to go: ',
-      airport: 'Hi Kan! 👋 I found you on your website. I need an airport transfer.\nFlight & date/time: \nFrom/To: \nPeople & luggage: ',
-      hello: 'Hi Kan! 👋 I found you on your website. I am planning a trip to Sri Lanka.\nDates: \nPeople: '
+      day: 'Hi Kan! I found you on your website. I would like to ask about a day trip.\nDate: \nPick-up (hotel/town): \nPeople: \nWhere I would like to go: ',
+      airport: 'Hi Kan! I found you on your website. I need an airport transfer.\nFlight & date/time: \nFrom/To: \nPeople & luggage: ',
+      hello: 'Hi Kan! I found you on your website. I am planning a trip to Sri Lanka.\nDates: \nPeople: '
     }[kind || 'hello'];
     if (lang !== 'en') m += '\n(I speak ' + LANG_NAME[lang] + ')';
     return m;
