@@ -175,7 +175,7 @@ fr: {
   "tours.a.t":"Transferts aéroport","tours.a.p":"Kan habite à quelques minutes de l'aéroport de Colombo (BIA). Il vous attend aux arrivées avec votre nom, de jour comme de nuit.","tours.a.cta":"Réserver un transfert",
   "van.kicker":"Le minibus","van.title":"Confortable, frais et <em>rien que pour vous</em>",
   "van.p":"Un minibus Toyota HiAce propre et spacieux, pour que les longs trajets paraissent courts.",
-  "van.s1":"Toujours au frais","van.s2":"Votre musique","van.s3":"Place pour les bagages","van.s4":"Pour votre groupe","van.l1":"Climatisation toute la journée, même sous la chaleur de midi.","van.l2":"Branchez votre téléphone et choisissez la bande-son.","van.l3":"Les grandes valises et les sacs à dos tiennent à l'arrière.","van.l4":"Pensé pour les couples, les familles et les petits groupes.","van.pause":"Mettre l’animation en pause",
+  "van.s1":"Toujours au frais","van.s2":"Votre musique","van.s3":"Place pour les bagages","van.s4":"Pour votre groupe","van.l1":"Climatisation toute la journée, même sous la chaleur de midi.","van.l2":"Branchez votre téléphone et choisissez la bande-son.","van.l3":"Les grandes valises et les sacs à dos tiennent à l'arrière.","van.l4":"Pensé pour les couples, les familles et les petits groupes.","van.pause":"Mettre l'animation en pause",
   "sec.kicker":"Hors des guides","sec.title":"Les secrets de Kan","sec.sub":"Ce qu'on ne trouve pas sur une carte. Il vous le montre en chemin.",
   "sec.1t":"Vraies épices de Ceylan","sec.1p":"Où acheter la vraie cannelle, la cardamome et le curry : bonne qualité, prix honnête.",
   "sec.2t":"Points de vue","sec.2p":"Rochers au lever du soleil, panoramas sur le thé et coins tranquilles loin de la foule.",
