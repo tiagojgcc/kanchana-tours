@@ -289,8 +289,6 @@ html[lang=si] .note h2{font-size:1.6rem;line-height:1.3}
 }
 
 /* especiarias: duas fotos */
-.sec.duo{display:grid;grid-template-rows:1fr 1fr}
-.sec.duo img{height:100%;min-height:0}
 
 
 .polaroid{aspect-ratio:auto!important;height:auto;border:0}
@@ -402,3 +400,14 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.kstrip *{animation:none!important}.trip-done .wa-pill{animation:none}}
 .kstrip::after{content:"";position:absolute;top:0;right:0;width:190px;height:var(--sh);background:linear-gradient(90deg,#f6efe400,#f6efe4 55%)}
 @media (max-width:700px){.kstrip::after{width:150px}.wa-pill{right:10px}}
+
+/* v5: revisão final */
+.nw{white-space:nowrap}
+.btn-ta{background:#f3e9d8;color:#2a2118}
+.btn-ta:hover{background:#fff}
+.sec h3{text-wrap:balance}
+.sec figcaption{background:linear-gradient(transparent,#000000d9 45%)}
+@media (max-width:720px){
+  .sec p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.84rem}
+  .sec figcaption{padding:48px 14px 14px}
+}

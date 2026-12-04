@@ -221,6 +221,7 @@
   function setLang(l) {
     lang = LANGS.indexOf(l) >= 0 ? l : 'en';
     document.documentElement.lang = lang;
+    document.title = T('doc.title');
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.innerHTML = T(e.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (e) { e.alt = T(e.getAttribute('data-i18n-alt')); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
