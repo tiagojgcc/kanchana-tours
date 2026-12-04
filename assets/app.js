@@ -337,7 +337,7 @@
     upd();
     /* telemóvel: uma nota de cada vez, com um círculo desenhado na parte da carrinha */
     var mq = matchMedia('(max-width:860px)'), ring = st.querySelector('.ring'), dots = st.querySelectorAll('.vdots i');
-    var order = [0, 1, 2, 3], spots = { v3: [22, 10, 56, 26], v4: [36, 22, 30, 16], v1: [5, 3, 88, 92], v2: [11, 40, 10, 34] };
+    var order = [0, 1, 2, 3], spots = { v3: [22, 10, 56, 26], v4: [36, 22, 30, 16], v1: [5, 3, 88, 92], v2: [7, 18, 17, 66] };
     var k = 0, timer = null, seen = false, paused = false, pb = st.querySelector('.vpause');
     function show(j) {
       k = (j + order.length) % order.length;
