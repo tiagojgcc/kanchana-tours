@@ -30,6 +30,7 @@
     REVIEWS.forEach(function (r) {
       var a = document.createElement('article');
       a.className = 'rev reveal';
+      a.tabIndex = 0;
       a.lang = 'en';
       a.innerHTML =
         '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
@@ -38,6 +39,7 @@
       if (r.t) a.querySelector('h3').textContent = r.t;
       a.querySelector('p').textContent = '“' + r.p + '”';
       a.querySelector('.who').textContent = r.n;
+      var mo = document.createElement('span'); mo.className = 'more'; mo.setAttribute('data-i18n', 'rev.more'); a.insertBefore(mo, a.querySelector('.meta'));
       box.appendChild(a);
     });
   }
@@ -75,6 +77,7 @@
   };
   var theme = null;         // ideia de rota escolhida (enquanto não for alterada)
   var lastPlace = null;     // último lugar tocado no mapa (nota por baixo do mapa)
+  var lastAct = 'added';
   var route = [];           // [{id, nights}]
   var SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -90,7 +93,7 @@
     Object.keys(P).forEach(function (id) {
       var p = P[id];
       var pin = el('g', { 'class': 'pin' + (p.base ? ' base' : ''), 'data-id': id, tabindex: p.base ? -1 : 0, role: p.base ? 'img' : 'button', 'aria-label': p.n }, g);
-      el('circle', { 'class': 'hit', cx: p.x, cy: p.y, r: 11 }, pin);
+      el('circle', { 'class': 'hit', cx: p.x, cy: p.y, r: 14 }, pin);
       el('circle', { 'class': 'dot', cx: p.x, cy: p.y, r: p.base ? 5.5 : 4.2 }, pin);
       if (p.base) {
         var t = el('text', { x: p.x + 1, y: p.y + 14 }, pin); t.textContent = '✈ BIA';
@@ -112,7 +115,7 @@
   function toggle(id) {
     var i = route.findIndex(function (r) { return r.id === id; });
     theme = null;
-    lastPlace = i >= 0 ? null : id;
+    lastPlace = id; lastAct = i >= 0 ? 'removed' : 'added';
     if (i >= 0) route.splice(i, 1);
     else route.push({ id: id, nights: ['dambulla', 'polonnaruwa', 'galle', 'pinnawala', 'nuwaraeliya'].indexOf(id) >= 0 ? 0 : 1 });
     renderPlan(true);
@@ -170,9 +173,11 @@
       li.innerHTML = '<span class="nm"></span><span class="nights"><button type="button" aria-label="−">−</button><b></b><span class="u"></span><button type="button" aria-label="+">+</button></span><button type="button" class="rm">✕</button><span class="ds"></span>';
       li.querySelector('.nm').textContent = P[r.id].n;
       li.querySelector('.ds').textContent = T('pl.' + r.id);
+      li.querySelector('.ds').onclick = function () { li.classList.toggle('open'); };
       li.querySelector('b').textContent = r.nights || '';
       li.querySelector('.u').textContent = r.nights === 0 ? T('plan.visit') : (r.nights === 1 ? T('plan.night') : T('plan.nights'));
       var bs = li.querySelectorAll('.nights button');
+      bs[0].setAttribute('aria-label', T('plan.less') + ' ' + P[r.id].n); bs[1].setAttribute('aria-label', T('plan.more') + ' ' + P[r.id].n);
       bs[0].onclick = function () { r.nights = Math.max(0, r.nights - 1); renderPlan(false); };
       bs[1].onclick = function () { r.nights = Math.min(14, r.nights + 1); renderPlan(false); };
       var rm = li.querySelector('.rm'); rm.setAttribute('aria-label', T('plan.remove') + ' ' + P[r.id].n);
@@ -184,14 +189,21 @@
     document.querySelectorAll('[data-preset]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-preset') === theme); });
     var pn = document.getElementById('placeNote');
     pn.hidden = !lastPlace;
-    if (lastPlace) { pn.innerHTML = '<b></b> <span></span>'; pn.querySelector('b').textContent = P[lastPlace].n; pn.querySelector('span').textContent = T('pl.' + lastPlace); }
+    if (lastPlace) {
+      var k = route.findIndex(function (r) { return r.id === lastPlace; });
+      pn.innerHTML = '<small></small><b></b> <span></span>';
+      pn.querySelector('small').textContent = lastAct === 'removed' ? T('plan.removed') : T('plan.added').replace('{n}', k + 1);
+      pn.querySelector('b').textContent = P[lastPlace].n;
+      pn.querySelector('span').textContent = lastAct === 'removed' ? '' : T('pl.' + lastPlace);
+    }
     document.getElementById('empty').hidden = route.length > 0;
     var n = route.reduce(function (s, r) { return s + r.nights; }, 0);
     document.getElementById('total').textContent = route.length ? T('plan.total').replace('{n}', n).replace('{d}', n + 1) : '';
     document.getElementById('clear').hidden = !route.length;
     var send = document.getElementById('sendPlan');
     send.classList.toggle('disabled', !route.length);
-    send.href = route.length ? waLink(planMessage(n)) : '#';
+    if (route.length) { send.href = waLink(planMessage(n)); send.removeAttribute('aria-disabled'); send.removeAttribute('tabindex'); }
+    else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.setAttribute('tabindex', '-1'); }
   }
 
   function loadPreset(name) {
@@ -208,10 +220,11 @@
 
   function planMessage(n) {
     var air = document.getElementById('pAirport').checked;
-    var lines = ['Hi Kan! I found you on your website.', 'I would like to travel around Sri Lanka with you:', '',
+    var lines = ['Hi Kan! I found you through your website.', 'I would like to travel around Sri Lanka with you:', '',
       '- Arrival: ' + fmtDate(document.getElementById('pDate').value),
       '- Travellers: ' + (document.getElementById('pPeople').value || '?'), '',
       'My route' + (air ? ' (from the airport)' : '') + ':'];
+    if (theme) lines.splice(lines.length - 1, 0, 'Route idea: ' + I18N.en['th.' + theme], '');
     route.forEach(function (r, i) {
       lines.push((i + 1) + '. ' + P[r.id].n + ' – ' + (r.nights === 0 ? 'visit' : r.nights + (r.nights === 1 ? ' night' : ' nights')));
     });
@@ -225,9 +238,9 @@
 
   function simpleMsg(kind) {
     var m = {
-      day: 'Hi Kan! I found you on your website. I would like to ask about a day trip.\nDate: \nPick-up (hotel/town): \nPeople: \nWhere I would like to go: ',
-      airport: 'Hi Kan! I found you on your website. I need an airport transfer.\nFlight & date/time: \nFrom/To: \nPeople & luggage: ',
-      hello: 'Hi Kan! I found you on your website. I am planning a trip to Sri Lanka.\nDates: \nPeople: '
+      day: 'Hi Kan! I found you through your website. I would like to ask about a day trip.\nDate: \nPick-up (hotel/town): \nPeople: \nWhere I would like to go: ',
+      airport: 'Hi Kan! I found you through your website. I need an airport transfer.\nFlight & date/time: \nFrom/To: \nPeople & luggage: ',
+      hello: 'Hi Kan! I found you through your website. I am planning a trip to Sri Lanka.\nDates: \nPeople: '
     }[kind || 'hello'];
     if (lang !== 'en') m += '\n(I speak ' + LANG_NAME[lang] + ')';
     return m;
@@ -244,6 +257,7 @@
     document.title = T('doc.title');
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.innerHTML = T(e.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (e) { e.alt = T(e.getAttribute('data-i18n-alt')); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (e) { e.setAttribute('aria-label', T(e.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
     var sel = document.querySelector('.lang-sel'); if (sel) sel.value = lang;
     try { localStorage.setItem('kt-lang', lang); } catch (e) {}
@@ -252,20 +266,20 @@
     document.dispatchEvent(new CustomEvent('kt-lang', { detail: lang }));
   }
 
-  /* ---------- Carrinha: aproxima-se com o scroll ---------- */
+  /* ---------- Carrinha: aproxima-se com o scroll, notas aparecem ---------- */
   function vanMotion() {
     var st = document.querySelector('.van-stage'); if (!st) return;
-    var img = st.querySelector('.van-photo'), word = st.querySelector('.van-word'), specs = st.querySelectorAll('.spec');
+    var img = st.querySelector('.van-photo'), notes = st.querySelectorAll('.vnote');
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, ticking = false;
     function upd() {
       ticking = false;
       var r = st.getBoundingClientRect(), vh = innerHeight;
-      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .55 + r.height * .5)));
+      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .6 + r.height * .4)));
       if (!reduce) {
-        img.style.setProperty('--vz', (1.16 - .16 * p).toFixed(4));
-        word.style.transform = 'translate(calc(-50% + ' + ((.5 - p) * 30).toFixed(2) + 'vw),-50%)';
+        img.style.setProperty('--vz', (1.14 - .14 * p).toFixed(4));
+        img.style.setProperty('--vx', ((1 - p) * 4).toFixed(2) + '%');
       }
-      specs.forEach(function (s, i) { if (p > .25 + i * .1) s.classList.add('in'); });
+      notes.forEach(function (n, i) { if (p > .3 + i * .1) n.classList.add('in'); });
     }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', upd);
@@ -314,3 +328,19 @@ document.addEventListener('click', function (e) {
   var r = e.target.closest && e.target.closest('.rev');
   if (r && !e.target.closest('a')) r.classList.toggle('open');
 });
+document.addEventListener('keydown', function (e) {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('rev')) { e.preventDefault(); e.target.classList.toggle('open'); }
+});
+
+/* opiniões cortadas: mostrar "ler mais" só quando o texto não cabe */
+(function () {
+  function mark() {
+    document.querySelectorAll('.rev').forEach(function (r) {
+      var p = r.querySelector('p');
+      if (!r.classList.contains('open')) r.classList.toggle('clamped', p.scrollHeight > p.clientHeight + 2);
+    });
+  }
+  addEventListener('load', mark);
+  addEventListener('resize', mark);
+  document.addEventListener('kt-lang', function () { setTimeout(mark, 50); });
+})();
