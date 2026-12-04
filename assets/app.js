@@ -133,13 +133,15 @@
     var d = 'M' + pts[0].x + ',' + pts[0].y;
     for (var i = 0; i < pts.length - 1; i++) {
       var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
-      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      var ten = Math.hypot(p2.x - p1.x, p2.y - p1.y) < 40 ? 10 : 6;
+      var c1x = p1.x + (p2.x - p0.x) / ten, c1y = p1.y + (p2.y - p0.y) / ten;
+      var c2x = p2.x - (p3.x - p1.x) / ten, c2y = p2.y - (p3.y - p1.y) / ten;
       // desviar a curva de lugares que não estão na rota (para não parecerem paragens)
       Object.keys(P).forEach(function (k) {
         if (ids.indexOf(k) >= 0 || P[k].base) return;
-        var q = P[k];
-        for (var it = 0; it < 4; it++) {
+        var pk = P[k], obs = [pk];
+        obs.forEach(function (q) {
+        for (var it = 0; it < 6; it++) {
           var best = 1e9, bx = 0, by = 0;
           for (var t = .1; t <= .9; t += .05) {
             var u = 1 - t, x = u*u*u*p1.x + 3*u*u*t*c1x + 3*u*t*t*c2x + t*t*t*p2.x, y = u*u*u*p1.y + 3*u*u*t*c1y + 3*u*t*t*c2y + t*t*t*p2.y;
@@ -148,9 +150,10 @@
           if (best >= 10) break;
           var vx = bx - q.x, vy = by - q.y, vl = Math.hypot(vx, vy);
           if (vl < .01) { vx = p2.y - p1.y; vy = p1.x - p2.x; vl = Math.hypot(vx, vy) || 1; }
-          var push = (11 - best) * 1.4;
+          var push = Math.min(11 - best, 6) * 1.5;
           c1x += vx / vl * push; c1y += vy / vl * push; c2x += vx / vl * push; c2y += vy / vl * push;
         }
+        });
       });
       d += ' C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2.x + ',' + p2.y;
     }
@@ -306,8 +309,10 @@
     renderPlan(false);
     var loc = { en: 'en-GB', pt: 'pt-PT', es: 'es-ES', fr: 'fr-FR', si: 'si-LK' }[lang];
     document.querySelectorAll('.rd').forEach(function (e) {
-      var d = new Date(e.getAttribute('data-d').replace(' ', ' 1, '));
-      try { e.textContent = isNaN(d) ? e.getAttribute('data-d') : d.toLocaleDateString(loc, { month: lang === 'pt' ? 'long' : 'short', year: 'numeric' }); } catch (x) {}
+      var raw = e.getAttribute('data-d'), m = /^([A-Z][a-z]{2}) (\d{4})$/.exec(raw);
+      var mi = m ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1]) / 3 : -1;
+      var d = mi >= 0 ? new Date(+m[2], mi, 15) : NaN;
+      try { e.textContent = isNaN(d) ? raw : d.toLocaleDateString(loc, { month: lang === 'pt' ? 'long' : 'short', year: 'numeric' }); } catch (x) {}
     });
     document.dispatchEvent(new CustomEvent('kt-lang', { detail: lang }));
   }
@@ -332,8 +337,8 @@
     upd();
     /* telemóvel: uma nota de cada vez, com um círculo desenhado na parte da carrinha */
     var mq = matchMedia('(max-width:860px)'), ring = st.querySelector('.ring'), dots = st.querySelectorAll('.vdots i');
-    var order = [0, 1, 3, 2], spots = { v1: [22, 10, 56, 26], v2: [36, 22, 30, 16], v3: [76, 18, 22, 28], v4: [84, 36, 15, 34] };
-    var k = 0, timer = null, seen = false;
+    var order = [0, 1, 2, 3], spots = { v3: [22, 10, 56, 26], v4: [36, 22, 30, 16], v1: [5, 3, 88, 92], v2: [11, 40, 10, 34] };
+    var k = 0, timer = null, seen = false, paused = false, pb = st.querySelector('.vpause');
     function show(j) {
       k = (j + order.length) % order.length;
       var n = notes[order[k]], c = n.className.match(/v[1-4]/)[0], sp = spots[c];
@@ -343,8 +348,10 @@
       st.style.setProperty('--rw', sp[2] + '%'); st.style.setProperty('--rh', sp[3] + '%');
       ring.classList.remove('draw'); void ring.getBoundingClientRect(); ring.classList.add('draw');
     }
-    function play() { clearInterval(timer); timer = setInterval(function () { show(k + 1); }, 4200); }
+    var steps = 0;
+    function play() { steps = 0; clearInterval(timer); if (paused) return; timer = setInterval(function () { show(k + 1); if (++steps >= order.length * 2 - 1) clearInterval(timer); }, 4200); }
     function setup() {
+      reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       var on = mq.matches && !reduce;
       st.classList.toggle('js-vc', on);
       if (!on) { clearInterval(timer); notes.forEach(function (x) { x.classList.remove('cur'); }); return; }
@@ -353,7 +360,12 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen = e.isIntersecting; if (st.classList.contains('js-vc')) { if (seen) { show(k); play(); } else clearInterval(timer); } });
     }, { threshold: .4 }).observe(st);
-    st.addEventListener('click', function () { if (st.classList.contains('js-vc')) { show(k + 1); play(); } });
+    st.addEventListener('click', function (e) { if (e.target.closest('.vpause')) return; if (st.classList.contains('js-vc')) { show(k + 1); play(); } });
+    pb.addEventListener('click', function () {
+      paused = !paused; pb.setAttribute('aria-pressed', paused); st.classList.toggle('paused', paused);
+      if (paused) clearInterval(timer); else if (seen) play();
+    });
+    var rm = matchMedia('(prefers-reduced-motion: reduce)'); (rm.addEventListener ? rm.addEventListener('change', setup) : rm.addListener(setup));
     (mq.addEventListener ? mq.addEventListener('change', setup) : mq.addListener(setup));
     setup();
   }
