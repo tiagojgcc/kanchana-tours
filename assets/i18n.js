@@ -13,7 +13,7 @@ en: {
   "story.kicker":"A story from one of his guests",
   "story.title":"Lunch with Kan's <em>family</em>",
   "story.p1":"We are a group of friends from Portugal. In December 2026 Kan drove us around Sri Lanka for two weeks — from Sigiriya to the tea hills, Yala and the south coast.",
-  "story.p2":"Halfway through the trip he invited us to his family's home in Kandy. His family had cooked a table full of rice and curry, peeled fresh mangoes and pineapple for us, and welcomed us like old friends. We will never forget it.",
+  "story.p2":"Halfway through the trip he invited us to his family's home in Kandy. They had cooked a table full of rice and curry, peeled fresh mangoes and pineapple for us, and welcomed us like old friends. We will never forget it.",
   "story.p3":"That's Kan: humble, honest and always looking out for you. He knows where to buy real Ceylon cinnamon and spices, which waterfalls are worth the detour and the viewpoints the tour buses never stop at.",
   "story.sign":"— Tiago & friends, Portugal · <span class=\"nw\">December 2026</span>","doc.title":"Kanchana Tours · Private driver & guide in Sri Lanka",
   "tours.kicker":"What Kan offers","tours.title":"Three ways to travel with Kan",

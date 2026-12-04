@@ -336,7 +336,7 @@
   document.querySelectorAll('[data-preset]').forEach(function (b) {
     b.onclick = function () { loadPreset(b.getAttribute('data-preset')); };
   });
-  document.getElementById('clear').onclick = function () { route = []; openDs = {}; theme = null; edited = false; lastPlace = null; renderPlan(false); };
+  document.getElementById('clear').onclick = function () { route = []; openDs = {}; theme = null; edited = false; lastPlace = null; renderPlan(false); var c = document.querySelector('.chip[data-preset]'); if (c) c.focus({ preventScroll: true }); };
   ['pDate', 'pPeople', 'pAirport'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () { renderPlan(id === 'pAirport'); });
   });
