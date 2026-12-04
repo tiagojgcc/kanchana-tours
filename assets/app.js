@@ -273,7 +273,7 @@
     }, { passive: true });
   }
 
-  /* partilhado com journey.js */
+  /* partilhado com road.js */
   window.KT = {
     P: P, pathFor: pathFor, T: function (k) { return T(k); },
     loadPreset: function (name) { route = PRESETS[name].map(function (r) { return { id: r[0], nights: r[1] }; }); renderPlan(true); }
