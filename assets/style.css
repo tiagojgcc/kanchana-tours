@@ -411,3 +411,32 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
   .sec p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.84rem}
   .sec figcaption{padding:48px 14px 14px}
 }
+
+/* v6: ideias de rota e o que ver em cada lugar */
+#map{max-height:62vh}
+.ideas-k{font:italic 500 .95rem var(--serif);color:var(--cinnamon);text-align:center;margin:12px 0 0}
+.presets{margin-top:8px}
+.chip[aria-pressed="true"]{background:var(--tea);color:var(--paper);border-color:var(--tea)}
+.theme-note{margin:10px 4px 2px;font-size:.88rem;line-height:1.5;color:var(--ink-2);text-align:center;text-wrap:pretty}
+.place-note{display:none}
+.stops li{row-gap:2px}
+.stops .ds{grid-column:2/-1;font-size:.8rem;line-height:1.4;color:var(--ink-2);padding-right:6px}
+@media (max-width:860px){
+  #map{max-height:none}
+  .place-note:not([hidden]){display:block;margin:8px 2px 0;background:var(--paper);border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.45;color:var(--ink-2);animation:pop .25s ease}
+  .place-note b{color:var(--ink)}
+  .chip{white-space:nowrap;padding:8px 12px}
+  .theme-note{text-align:left}
+}
+
+/* telemóvel: o mapa da ilha passa a ser um pequeno cartão no canto da foto */
+@media (max-width:860px){
+  .hero-route{left:auto;right:34px;top:34px;bottom:auto;width:auto;height:138px;opacity:1;z-index:2;
+    background:#f6efe4eb;border-radius:14px;padding:6px 8px;box-shadow:0 8px 20px #2a211833;backdrop-filter:blur(4px)}
+  .hero-route .island{fill:#efe3cf;stroke:#2f5d4699}
+}
+.plan-grid>*{min-width:0}
+@media (max-width:860px){
+  .hero-route .route-line{stroke-width:4!important;stroke-dasharray:8 9!important;opacity:.85}
+  .hero-route path:not(.island):not(.route-line){stroke-width:6!important}
+}

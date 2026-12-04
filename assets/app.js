@@ -66,10 +66,15 @@
     hiriketiya: { n: 'Hiriketiya', x: 130.6, y: 403.5, a: 'r' }
   };
   var PRESETS = {
-    classic: [['negombo', 1], ['sigiriya', 2], ['dambulla', 0], ['kandy', 1], ['ella', 2], ['mirissa', 1], ['galle', 0]],
+    must: [['negombo', 1], ['sigiriya', 2], ['dambulla', 0], ['kandy', 1], ['ella', 1], ['mirissa', 1], ['galle', 0]],
+    hist: [['negombo', 1], ['anuradhapura', 2], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2]],
+    surf: [['bentota', 1], ['galle', 1], ['mirissa', 2], ['hiriketiya', 3], ['ella', 2]],
+    wild: [['negombo', 1], ['sigiriya', 2], ['kandy', 1], ['nuwaraeliya', 1], ['ella', 1], ['udawalawe', 1], ['yala', 2]],
     tiago: [['negombo', 1], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2], ['nuwaraeliya', 0], ['ella', 2],
-            ['yala', 1], ['hiriketiya', 2], ['mirissa', 2], ['galle', 0], ['colombo', 2]]
+            ['yala', 1], ['hiriketiya', 2], ['mirissa', 2], ['galle', 0], ['colombo', 1]]
   };
+  var theme = null;         // ideia de rota escolhida (enquanto não for alterada)
+  var lastPlace = null;     // último lugar tocado no mapa (nota por baixo do mapa)
   var route = [];           // [{id, nights}]
   var SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -106,6 +111,8 @@
 
   function toggle(id) {
     var i = route.findIndex(function (r) { return r.id === id; });
+    theme = null;
+    lastPlace = i >= 0 ? null : id;
     if (i >= 0) route.splice(i, 1);
     else route.push({ id: id, nights: ['dambulla', 'polonnaruwa', 'galle', 'pinnawala', 'nuwaraeliya'].indexOf(id) >= 0 ? 0 : 1 });
     renderPlan(true);
@@ -160,17 +167,24 @@
     ol.innerHTML = '';
     route.forEach(function (r, i) {
       var li = document.createElement('li');
-      li.innerHTML = '<span class="nm"></span><span class="nights"><button type="button" aria-label="−">−</button><b></b><span class="u"></span><button type="button" aria-label="+">+</button></span><button type="button" class="rm">✕</button>';
+      li.innerHTML = '<span class="nm"></span><span class="nights"><button type="button" aria-label="−">−</button><b></b><span class="u"></span><button type="button" aria-label="+">+</button></span><button type="button" class="rm">✕</button><span class="ds"></span>';
       li.querySelector('.nm').textContent = P[r.id].n;
+      li.querySelector('.ds').textContent = T('pl.' + r.id);
       li.querySelector('b').textContent = r.nights || '';
       li.querySelector('.u').textContent = r.nights === 0 ? T('plan.visit') : (r.nights === 1 ? T('plan.night') : T('plan.nights'));
       var bs = li.querySelectorAll('.nights button');
       bs[0].onclick = function () { r.nights = Math.max(0, r.nights - 1); renderPlan(false); };
       bs[1].onclick = function () { r.nights = Math.min(14, r.nights + 1); renderPlan(false); };
       var rm = li.querySelector('.rm'); rm.setAttribute('aria-label', T('plan.remove') + ' ' + P[r.id].n);
-      rm.onclick = function () { route.splice(i, 1); renderPlan(true); };
+      rm.onclick = function () { theme = null; if (lastPlace === r.id) lastPlace = null; route.splice(i, 1); renderPlan(true); };
       ol.appendChild(li);
     });
+    var tn = document.getElementById('themeNote');
+    tn.hidden = !theme; tn.textContent = theme ? T('th.' + theme + '.n') : '';
+    document.querySelectorAll('[data-preset]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-preset') === theme); });
+    var pn = document.getElementById('placeNote');
+    pn.hidden = !lastPlace;
+    if (lastPlace) { pn.innerHTML = '<b></b> <span></span>'; pn.querySelector('b').textContent = P[lastPlace].n; pn.querySelector('span').textContent = T('pl.' + lastPlace); }
     document.getElementById('empty').hidden = route.length > 0;
     var n = route.reduce(function (s, r) { return s + r.nights; }, 0);
     document.getElementById('total').textContent = route.length ? T('plan.total').replace('{n}', n).replace('{d}', n + 1) : '';
@@ -178,6 +192,12 @@
     var send = document.getElementById('sendPlan');
     send.classList.toggle('disabled', !route.length);
     send.href = route.length ? waLink(planMessage(n)) : '#';
+  }
+
+  function loadPreset(name) {
+    route = PRESETS[name].map(function (r) { return { id: r[0], nights: r[1] }; });
+    theme = name; lastPlace = null;
+    renderPlan(true);
   }
 
   function fmtDate(v) {
@@ -271,7 +291,7 @@
   /* partilhado */
   window.KT = {
     P: P, pathFor: pathFor, T: function (k) { return T(k); },
-    loadPreset: function (name) { route = PRESETS[name].map(function (r) { return { id: r[0], nights: r[1] }; }); renderPlan(true); }
+    loadPreset: function (name) { loadPreset(name); }
   };
 
   /* ---------- Arranque ---------- */
@@ -281,12 +301,9 @@
   var lsel = document.querySelector('.lang-sel');
   if (lsel) lsel.onchange = function () { setLang(lsel.value); };
   document.querySelectorAll('[data-preset]').forEach(function (b) {
-    b.onclick = function () {
-      route = PRESETS[b.getAttribute('data-preset')].map(function (r) { return { id: r[0], nights: r[1] }; });
-      renderPlan(true);
-    };
+    b.onclick = function () { loadPreset(b.getAttribute('data-preset')); };
   });
-  document.getElementById('clear').onclick = function () { route = []; renderPlan(false); };
+  document.getElementById('clear').onclick = function () { route = []; theme = null; lastPlace = null; renderPlan(false); };
   ['pDate', 'pPeople', 'pAirport'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () { renderPlan(id === 'pAirport'); });
   });
