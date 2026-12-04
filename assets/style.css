@@ -712,3 +712,107 @@ html{scroll-padding-bottom:calc(var(--sh) + 16px)}
 .vpause::after{content:"";position:absolute;inset:-7px;border-radius:50%}
 .van-stage,.vpause{-webkit-tap-highlight-color:transparent}
 @media (max-width:860px){.contact::before{right:-8px;bottom:6px;width:190px}}
+
+/* =================== v13: topo mais chamativo, planeador mais acima, guia dos lugares, desempenho =================== */
+/* desempenho: sem desfoque por trás da barra, sem sombra filtrada sobre a foto animada, sem mistura de cores na faixa */
+.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f6efe4f7}
+.isle-img{filter:none}
+.isle-img::after{content:"";position:absolute;left:12%;right:12%;bottom:-18px;height:30px;border-radius:50%;background:radial-gradient(closest-side,#2a211833,#2a211800);z-index:-1}
+.kstrip .wash{mix-blend-mode:normal}
+body:not(.scrolling) .kstrip *{animation-play-state:paused!important}
+
+/* barra de topo: botões que parecem botões */
+.nav{gap:6px;align-items:center}
+.nav a{padding:8px 14px;border-radius:999px;border:1px solid #2a211826;background:var(--paper);color:var(--ink);font:600 .88rem var(--sans);transition:background .2s,border-color .2s}
+.nav a:hover{border-color:var(--tea);color:var(--tea)}
+.nav a.nav-cta{background:var(--cinnamon-ink);border-color:var(--cinnamon-ink);color:#fff}
+.nav a.nav-cta:hover{background:#7f3818;color:#fff}
+.menu-btn{display:none}
+.mnav{display:none}
+@media (max-width:860px){
+  .topbar{gap:8px;padding:8px 14px}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--tea);color:#fff;border-radius:999px;padding:10px 14px;font:600 .86rem var(--sans);cursor:pointer;min-height:42px}
+  .mb-ico{display:grid;gap:3px}.mb-ico i{display:block;width:15px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+  .menu-btn[aria-expanded="true"] .mb-ico i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] .mb-ico i:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] .mb-ico i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+  .mnav:not([hidden]){display:grid;gap:8px;position:absolute;left:10px;right:10px;top:calc(100% + 6px);background:var(--paper);border:1px solid #2a21181f;border-radius:18px;padding:12px;box-shadow:0 18px 40px #2a211833}
+  .mnav a{display:block;padding:13px 16px;border-radius:12px;background:var(--sand);color:var(--ink);text-decoration:none;font:600 1rem var(--sans)}
+  .mnav a.mnav-cta{background:var(--cinnamon-ink);color:#fff}
+  .lang-sel{padding:10px 28px 10px 12px}
+}
+@media (max-width:360px){.brand-sub{display:none}.menu-btn{padding:10px 12px}}
+
+/* topo: planear em destaque, escolha rápida do tipo de viagem */
+.btn-plan{background:var(--cinnamon-ink);color:#fff;box-shadow:0 10px 24px #9a452140}
+.btn-plan:hover{background:#7f3818}
+.btn-plan::after{content:"→";font-weight:700;margin-left:2px}
+.btn-wa-o{border-color:var(--tea);color:var(--tea);background:transparent}
+.btn-wa-o svg{width:19px;height:19px;fill:currentColor;flex:none}
+.btn-wa-o:hover{background:var(--tea);color:#fff}
+.hero .cta-row{margin:22px 0 18px}
+.hero-pick{margin:0 0 20px}
+.pick-k{font:italic 600 1.02rem var(--serif);color:var(--cinnamon-ink);margin:0 0 8px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hchip{border:1px solid #2f5d4659;background:var(--paper);color:var(--tea);border-radius:999px;padding:9px 14px;font:600 .86rem var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.hchip small{font:inherit;font-weight:500;opacity:.8}
+.hchip small::before{content:"· "}
+.hchip:hover{background:var(--tea);color:#fff}
+@media (max-width:860px){
+  .hero-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -22px;padding:2px 22px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .hero-chips::-webkit-scrollbar{display:none}
+  .hchip{flex:none;scroll-snap-align:start;padding:10px 14px}
+  .hero .cta-row{flex-direction:column;align-items:stretch;gap:10px;margin:18px 0 16px}
+  .hero .cta-row .btn{width:100%}
+}
+
+/* ilha: um meio-termo, maior a ilha e menos ampliado o Kan, para se ver a rocha e ele */
+.isle-img img{object-position:62% 50%;transform-origin:62% 70%;animation:kbi2 30s ease-in-out infinite alternate;scale:1}
+@keyframes kbi2{from{transform:scale(1.03)}to{transform:scale(1.08) translate(-1%,-.5%)}}
+@media (max-width:860px){.isle-img{height:min(48svh,400px)}.isle-img img{scale:1}}
+@media (max-width:430px){.isle-img{height:min(46svh,370px)}}
+@media (prefers-reduced-motion:reduce){.isle-img img{transform:scale(1.04)}}
+
+/* planeador: ideias de rota primeiro */
+.plan .ideas{max-width:860px;margin:18px auto 6px;text-align:center}
+.plan .ideas .ideas-k{margin-top:0}
+.plan .presets{justify-content:center}
+@media (max-width:480px){.plan .ideas{text-align:left}}
+
+/* guia dos lugares */
+.guide{margin-top:40px;border-top:1px solid #2a21181a;padding-top:28px}
+.guide h3{font:700 1.5rem var(--serif);margin:0 0 6px}
+.rtabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
+.rtab{border:1px solid #2a211826;background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 .86rem var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rtab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--cinnamon-ink);color:#fff;font-size:.72rem}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gcard{background:var(--paper);border:1px solid #2a211814;border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.gcard h4{margin:0;font:700 1.12rem var(--serif);color:var(--ink)}
+.gcard p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5;flex:1}
+.gadd{align-self:flex-start;margin-top:6px;border:1px solid var(--tea);background:transparent;color:var(--tea);border-radius:999px;padding:8px 14px;font:600 .84rem var(--sans);cursor:pointer;min-height:38px}
+.gadd:hover{background:var(--tea);color:#fff}
+.gcard.on{border-color:#2f5d4666;background:#f1f6f2}
+.gadd[aria-pressed="true"]{background:var(--tea);color:#fff}
+@media (max-width:860px){
+  .rtabs{flex-wrap:nowrap;overflow-x:auto;margin:14px -22px 12px;padding:2px 22px 6px;scrollbar-width:none}
+  .rtabs::-webkit-scrollbar{display:none}
+  .rtab{flex:none}
+  .gcards{grid-template-columns:1fr}
+}
+.hero-text,.hero>*{min-width:0}
+.plan .ideas{scroll-margin-top:70px}
+@media (max-width:860px){
+  .hero-text{display:flex;flex-direction:column}
+  .hero-text .kicker{order:0}.hero-text h1{order:1}.hero-pick{order:2;margin:14px 0 0}.hero .cta-row{order:3}.hero-text .lead{order:4}.ratings{order:5}
+}
+/* v13b: no telemóvel, o primeiro ecrã mostra a escolha da viagem; a faixa entra no primeiro scroll */
+@media (max-width:860px){
+  .kstrip,.wa-pill{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  body.at-top .kstrip{transform:translateY(100%)}
+  body.at-top .wa-pill{transform:translateY(calc(100% + 40px))}
+  .hero-text h1{margin-bottom:0}
+  .hero-pick{margin:10px 0 0}
+}
+@media (max-width:860px) and (max-height:600px){.isle-img{height:min(40svh,330px)}}
+@media (prefers-reduced-motion:reduce){.kstrip,.wa-pill{transition:none}}
