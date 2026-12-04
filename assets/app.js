@@ -1,0 +1,295 @@
+/* Kanchana Tours — línguas, avaliações, planeador e pequenos efeitos. Sem dependências. */
+(function () {
+  'use strict';
+  var WA = '94777953288';
+  var LANGS = ['en', 'pt', 'es', 'fr', 'si'];
+  var LANG_NAME = { pt: 'Portuguese', es: 'Spanish', fr: 'French', si: 'Sinhala' };
+  var lang = 'en';
+  var T = function (k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; };
+
+  /* ---------- Avaliações reais (texto original, inglês). Atualizar 3–4x por ano. ---------- */
+  var REVIEWS = [
+    { n: 'Ben', s: 'ta', d: 'Jan 2026', t: 'Best driver in Sri Lanka',
+      p: 'Kanchana was an absolute star on our trip around Sri Lanka. Before coming we were unsure whether we wanted a driver for our trip. However, visiting as a family of four, seeing Sri Lanka with Kan as our driver was one of the best decisions we made. […] Your driving is first-class, knowledge of Sri Lanka outstanding, and sense of humour even better! We will definitely be recommending you to our friends coming to Sri Lanka, and look forward to coming to visit you and your family in the future!' },
+    { n: 'Ellen V · The Netherlands', s: 'ta', d: 'Oct 2026', t: '',
+      p: 'I travelled with my parents for 10 days with Kanchana, after they had travelled with him before and had been very enthusiastic about their experience. We had a wonderful trip! Kanchana was…' },
+    { n: 'Atharv D', s: 'ta', d: 'May 2026', t: 'Thank you Kanchana!!',
+      p: 'We had an amazing experience during our Sri Lanka tour, and a big part of it was because of Mr. Kanchana. He was extremely polite, punctual, friendly, and made us feel safe and comfortable throughout the journey. He guided us well at every location, suggested great places to visit, and always had a positive attitude. The entire trip became smooth and stress-free because of him. Highly recommended for anyone planning a Sri Lanka trip!' },
+    { n: 'Tony P · Chicago', s: 'ta', d: 'Mar 2026', t: 'Sri Lanka – A delightful experience!',
+      p: 'We enjoyed a wonderful tour of Sri Lanka, thanks to our guide and driver Mr. Kanchana. He was extremely knowledgeable, courteous and very professional. He often went out of his way to make our travels more comfortable. We will be more than happy to recommend him any time.' },
+    { n: 'Justyna S.', s: 'g', d: '2018', t: '',
+      p: 'Khan is a very safe driver and has made our holiday more amazing than we could have imagined. He was very safe on the road and made us feel comfortable, he\'s also very knowledgeable and knows the history of Sri Lanka very well…' },
+    { n: 'Joyce V.', s: 'g', d: '2018', t: '',
+      p: 'We had an excellent experience in our 10-day holidays in Sri Lanka, with Khan as our driver/guide. We went to different locations sometimes quite far away from each other, Khan could not be more flexible…' }
+  ];
+  var SRC = { ta: 'Tripadvisor', g: 'Google' };
+
+  function renderReviews() {
+    var box = document.getElementById('revList');
+    box.innerHTML = '';
+    REVIEWS.forEach(function (r) {
+      var a = document.createElement('article');
+      a.className = 'rev reveal';
+      a.lang = 'en';
+      a.innerHTML =
+        '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
+        (r.t ? '<h3></h3>' : '') + '<p></p>' +
+        '<div class="meta"><span class="who"></span><span><span class="src ' + r.s + '">' + SRC[r.s] + '</span> · ' + r.d + '</span></div>';
+      if (r.t) a.querySelector('h3').textContent = r.t;
+      a.querySelector('p').textContent = '“' + r.p + '”';
+      a.querySelector('.who').textContent = r.n;
+      box.appendChild(a);
+    });
+  }
+
+  /* ---------- Lugares do mapa (coordenadas já projetadas para o SVG) ---------- */
+  var P = {
+    airport: { n: 'Colombo Airport', x: 48.0, y: 282.0, base: true },
+    negombo: { n: 'Negombo', x: 43.4, y: 276.1, a: 'l' },
+    colombo: { n: 'Colombo', x: 44.8, y: 307.3, a: 'r' },
+    anuradhapura: { n: 'Anuradhapura', x: 99.4, y: 168.9, a: 'r' },
+    sigiriya: { n: 'Sigiriya', x: 134.7, y: 204.3, a: 't' },
+    dambulla: { n: 'Dambulla', x: 123.9, y: 214.0, a: 'l' },
+    polonnaruwa: { n: 'Polonnaruwa', x: 158.5, y: 206.0, a: 'r' },
+    trincomalee: { n: 'Trincomalee', x: 179.8, y: 141.3, a: 'r' },
+    jaffna: { n: 'Jaffna', x: 60.4, y: 33.9, a: 'r' },
+    pinnawala: { n: 'Pinnawala', x: 97.8, y: 270.0, a: 't' },
+    kandy: { n: 'Kandy', x: 122.5, y: 270.9, a: 'r' },
+    nuwaraeliya: { n: 'Nuwara Eliya', x: 137.0, y: 305.0, a: 't' },
+    ella: { n: 'Ella', x: 163.1, y: 313.3, a: 'r' },
+    arugam: { n: 'Arugam Bay', x: 241.3, y: 316.0, a: 't' },
+    udawalawe: { n: 'Udawalawe', x: 147.6, y: 352.6, a: 't' },
+    yala: { n: 'Yala (Tissa)', x: 196.0, y: 366.0, a: 'r' },
+    bentota: { n: 'Bentota', x: 59.4, y: 357.9, a: 'r' },
+    galle: { n: 'Galle', x: 80.9, y: 397.3, a: 'l' },
+    mirissa: { n: 'Mirissa', x: 104.8, y: 405.2, a: 'b' },
+    hiriketiya: { n: 'Hiriketiya', x: 130.6, y: 403.5, a: 'r' }
+  };
+  var PRESETS = {
+    classic: [['negombo', 1], ['sigiriya', 2], ['dambulla', 0], ['kandy', 1], ['ella', 2], ['mirissa', 1], ['galle', 0]],
+    tiago: [['negombo', 1], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2], ['nuwaraeliya', 0], ['ella', 2],
+            ['yala', 1], ['hiriketiya', 2], ['mirissa', 2], ['galle', 0], ['colombo', 2]]
+  };
+  var route = [];           // [{id, nights}]
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function buildPins() {
+    var g = document.getElementById('pins');
+    Object.keys(P).forEach(function (id) {
+      var p = P[id];
+      var pin = el('g', { 'class': 'pin' + (p.base ? ' base' : ''), 'data-id': id, tabindex: p.base ? -1 : 0, role: p.base ? 'img' : 'button', 'aria-label': p.n }, g);
+      el('circle', { 'class': 'hit', cx: p.x, cy: p.y, r: 11 }, pin);
+      el('circle', { 'class': 'dot', cx: p.x, cy: p.y, r: p.base ? 5.5 : 4.2 }, pin);
+      if (p.base) {
+        var t = el('text', { x: p.x + 1, y: p.y + 14 }, pin); t.textContent = '✈ BIA';
+        return;
+      }
+      var num = el('text', { 'class': 'num', x: p.x, y: p.y + .3 }, pin);
+      var dx = 7, a = p.a || 'r', tx = p.x + dx, ty = p.y + 3, anchor = 'start';
+      if (a === 'l') { tx = p.x - dx; anchor = 'end'; }
+      if (a === 't') { tx = p.x; ty = p.y - 8; anchor = 'middle'; }
+      if (a === 'b') { tx = p.x; ty = p.y + 14; anchor = 'middle'; }
+      var lab = el('text', { x: tx, y: ty, 'text-anchor': anchor }, pin);
+      lab.textContent = p.n;
+      pin.addEventListener('click', function () { toggle(id); });
+      pin.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(id); } });
+      pin._num = num;
+    });
+  }
+
+  function toggle(id) {
+    var i = route.findIndex(function (r) { return r.id === id; });
+    if (i >= 0) route.splice(i, 1);
+    else route.push({ id: id, nights: ['dambulla', 'polonnaruwa', 'galle', 'pinnawala', 'nuwaraeliya'].indexOf(id) >= 0 ? 0 : 1 });
+    renderPlan(true);
+  }
+
+  function pathFor(ids) {
+    var pts = ids.map(function (id) { return P[id]; });
+    if (pts.length < 2) return '';
+    // curva suave (Catmull-Rom → Bézier)
+    var d = 'M' + pts[0].x + ',' + pts[0].y;
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2.x + ',' + p2.y;
+    }
+    return d;
+  }
+
+  function animateStroke(path) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var L = path.getTotalLength();
+    if (!L) return;
+    path.style.transition = 'none';
+    path.style.strokeDasharray = L;
+    path.style.strokeDashoffset = L;
+    path.getBoundingClientRect();
+    path.style.transition = 'stroke-dashoffset ' + Math.min(2.4, .4 + L / 500) + 's ease-out';
+    path.style.strokeDashoffset = 0;
+  }
+
+  function withAirport() {
+    var ids = route.map(function (r) { return r.id; });
+    if (document.getElementById('pAirport').checked && ids.length) ids = ['airport'].concat(ids, ['airport']);
+    return ids;
+  }
+
+  function renderPlan(animate) {
+    var rp = document.getElementById('planRoute');
+    rp.setAttribute('d', pathFor(withAirport()));
+    if (animate) animateStroke(rp);
+
+    document.querySelectorAll('#pins .pin').forEach(function (pin) {
+      var id = pin.getAttribute('data-id');
+      var i = route.findIndex(function (r) { return r.id === id; });
+      pin.classList.toggle('on', i >= 0);
+      if (pin._num) pin._num.textContent = i >= 0 ? i + 1 : '';
+      if (!P[id].base) pin.setAttribute('aria-pressed', i >= 0);
+    });
+
+    var ol = document.getElementById('stops');
+    ol.innerHTML = '';
+    route.forEach(function (r, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="nm"></span><span class="nights"><button type="button" aria-label="−">−</button><b></b><span class="u"></span><button type="button" aria-label="+">+</button></span><button type="button" class="rm">✕</button>';
+      li.querySelector('.nm').textContent = P[r.id].n;
+      li.querySelector('b').textContent = r.nights || '';
+      li.querySelector('.u').textContent = r.nights === 0 ? T('plan.visit') : (r.nights === 1 ? T('plan.night') : T('plan.nights'));
+      var bs = li.querySelectorAll('.nights button');
+      bs[0].onclick = function () { r.nights = Math.max(0, r.nights - 1); renderPlan(false); };
+      bs[1].onclick = function () { r.nights = Math.min(14, r.nights + 1); renderPlan(false); };
+      var rm = li.querySelector('.rm'); rm.setAttribute('aria-label', T('plan.remove') + ' ' + P[r.id].n);
+      rm.onclick = function () { route.splice(i, 1); renderPlan(true); };
+      ol.appendChild(li);
+    });
+    document.getElementById('empty').hidden = route.length > 0;
+    var n = route.reduce(function (s, r) { return s + r.nights; }, 0);
+    document.getElementById('total').textContent = route.length ? T('plan.total').replace('{n}', n).replace('{d}', n + 1) : '';
+    document.getElementById('clear').hidden = !route.length;
+    var send = document.getElementById('sendPlan');
+    send.classList.toggle('disabled', !route.length);
+    send.href = route.length ? waLink(planMessage(n)) : '#';
+  }
+
+  function fmtDate(v) {
+    if (!v) return 'not decided yet';
+    var d = new Date(v + 'T12:00:00');
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function planMessage(n) {
+    var air = document.getElementById('pAirport').checked;
+    var lines = ['Hi Kan! 👋 I found you on your website.', 'I would like to travel around Sri Lanka with you:', '',
+      '📅 Arrival: ' + fmtDate(document.getElementById('pDate').value),
+      '👥 Travellers: ' + (document.getElementById('pPeople').value || '?'), '',
+      '🗺️ My route' + (air ? ' (from the airport)' : '') + ':'];
+    route.forEach(function (r, i) {
+      lines.push((i + 1) + '. ' + P[r.id].n + ' – ' + (r.nights === 0 ? 'visit' : r.nights + (r.nights === 1 ? ' night' : ' nights')));
+    });
+    if (air) lines.push('✈️ Back to the airport');
+    lines.push('', 'Total: ' + n + ' nights / ' + (n + 1) + ' days', '', 'Could you send me your advice and a price? Thank you!');
+    if (lang !== 'en') lines.push('(I speak ' + LANG_NAME[lang] + ')');
+    return lines.join('\n');
+  }
+
+  function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+
+  function simpleMsg(kind) {
+    var m = {
+      day: 'Hi Kan! 👋 I found you on your website. I would like to ask about a day trip.\nDate: \nPick-up (hotel/town): \nPeople: \nWhere I would like to go: ',
+      airport: 'Hi Kan! 👋 I found you on your website. I need an airport transfer.\nFlight & date/time: \nFrom/To: \nPeople & luggage: ',
+      hello: 'Hi Kan! 👋 I found you on your website. I am planning a trip to Sri Lanka.\nDates: \nPeople: '
+    }[kind || 'hello'];
+    if (lang !== 'en') m += '\n(I speak ' + LANG_NAME[lang] + ')';
+    return m;
+  }
+
+  function setWaLinks() {
+    document.querySelectorAll('.js-wa').forEach(function (a) { a.href = waLink(simpleMsg(a.getAttribute('data-msg'))); });
+  }
+
+  /* ---------- Línguas ---------- */
+  function setLang(l) {
+    lang = LANGS.indexOf(l) >= 0 ? l : 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (e) { e.innerHTML = T(e.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (e) { e.alt = T(e.getAttribute('data-i18n-alt')); });
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
+    try { localStorage.setItem('kt-lang', lang); } catch (e) {}
+    setWaLinks();
+    renderPlan(false);
+  }
+
+  /* ---------- Rota animada no fundo do topo ---------- */
+  function heroRoute() {
+    var p = document.getElementById('heroRoute');
+    var ids = ['airport'].concat(PRESETS.tiago.map(function (r) { return r[0]; }), ['airport']);
+    p.setAttribute('d', pathFor(ids));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var L = p.getTotalLength();
+    p.style.strokeDasharray = '3 4';
+    // "desenha" a rota revelando-a com uma máscara de traço
+    var mask = p.cloneNode();
+    mask.removeAttribute('id');
+    mask.setAttribute('class', '');
+    mask.style.cssText = 'fill:none;stroke:#b4562b;stroke-width:2.4;stroke-linecap:round;opacity:.9';
+    mask.style.strokeDasharray = '14 ' + L;
+    p.parentNode.appendChild(mask);
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = ((t - t0) / 16000) % 1;
+      mask.style.strokeDashoffset = (-k * (L + 14)).toFixed(1);
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- Aparecer ao fazer scroll ---------- */
+  function reveal() {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  function floatButton() {
+    var b = document.querySelector('.wa-float');
+    var hero = document.querySelector('.hero');
+    window.addEventListener('scroll', function () {
+      b.classList.toggle('show', hero.getBoundingClientRect().bottom < 0);
+    }, { passive: true });
+  }
+
+  /* ---------- Arranque ---------- */
+  renderReviews();
+  buildPins();
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); }; });
+  document.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.onclick = function () {
+      route = PRESETS[b.getAttribute('data-preset')].map(function (r) { return { id: r[0], nights: r[1] }; });
+      renderPlan(true);
+    };
+  });
+  document.getElementById('clear').onclick = function () { route = []; renderPlan(false); };
+  ['pDate', 'pPeople', 'pAirport'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () { renderPlan(id === 'pAirport'); });
+  });
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('kt-lang'); } catch (e) {}
+  setLang(q || saved || 'en');
+  heroRoute();
+  reveal();
+  floatButton();
+})();
