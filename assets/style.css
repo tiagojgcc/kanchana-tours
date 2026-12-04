@@ -236,3 +236,139 @@ details p{margin:0 0 18px;color:var(--ink-2)}
 /* cingalês: sem espaçamento de letras nem itálico (não existem nesta escrita) */
 html[lang=si] .kicker{letter-spacing:0;text-transform:none;font-size:.9rem}
 html[lang=si] h1 em,html[lang=si] h2 em{font-style:normal}
+
+/* =================== v2 =================== */
+@font-face{font-family:"Caveat";src:url(fonts/caveat-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+/* títulos mais contidos; menu fixo não tapa os títulos */
+h1{font-size:clamp(2.2rem,5vw,3.7rem)}
+h2{font-size:clamp(1.7rem,3.3vw,2.5rem)}
+section,[id]{scroll-margin-top:72px}
+h2 em{font-style:normal;color:inherit}
+
+/* rótulos: sem maiúsculas espaçadas */
+.kicker{font:italic 500 1.08rem/1.3 var(--serif);letter-spacing:0;text-transform:none;margin-bottom:8px}
+html[lang=si] .kicker{font-style:normal}
+.badge{text-transform:none;letter-spacing:0;font-size:.8rem}
+
+/* topo: ilha inteira, sem cortes */
+.hero-route{top:3%;height:94%;left:-40px}
+@media (max-width:860px){.hero-route{top:auto;bottom:0;height:52%;right:-50px}}
+
+/* porquê: sem ícones, uma linha de cor */
+.why-item{border-top:3px solid var(--cinnamon);border-radius:4px 4px var(--r) var(--r)}
+.why-item h3{margin-top:0}
+
+/* a nota manuscrita do Tiago */
+.note{position:relative;background:#fbf6ea;color:var(--ink);padding:38px 36px 30px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 22px 40px #0006;
+  background-image:repeating-linear-gradient(transparent 0 33px,#2f5d461f 33px 34px);background-position:0 18px}
+.note::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(2deg);background:#e3a33a8c;box-shadow:0 2px 4px #0002}
+.note .kicker{color:var(--cinnamon)}
+.note h2{font-family:"Caveat",var(--serif);font-weight:700;font-size:clamp(2rem,4vw,2.7rem);color:var(--tea);line-height:1.05}
+.note p{font-family:"Caveat",var(--sans);font-size:1.5rem;line-height:34px;color:#2a2118!important;margin:0 0 34px}
+.note .sign{font-family:"Caveat",var(--serif)!important;font-style:normal!important;font-size:1.6rem!important;color:var(--cinnamon)!important;text-align:right;margin:0}
+html[lang=si] .note h2,html[lang=si] .note p{font-family:var(--sans);font-size:1.02rem;line-height:34px}
+html[lang=si] .note h2{font-size:1.6rem;line-height:1.3}
+
+/* polaroids */
+.story-photos img{position:static;border:0;box-shadow:none;border-radius:0;transform:none;width:100%;height:100%;object-fit:cover}
+.polaroid{position:absolute;margin:0;background:#fffdf7;padding:10px 10px 0;box-shadow:0 18px 36px #0006}
+.polaroid figcaption{font:600 1.35rem/1 "Caveat",var(--sans);color:var(--ink-2);text-align:center;padding:10px 0 12px}
+.polaroid::after{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:#ffffff8c;box-shadow:0 1px 3px #0002}
+.polaroid.sp-main{width:64%;left:0;top:0;transform:rotate(-3deg)}
+.polaroid.sp-main img{aspect-ratio:3/4}
+.polaroid.sp-a{width:40%;right:2%;top:10px;transform:rotate(4deg)}
+.polaroid.sp-b{width:38%;right:12%;bottom:0;transform:rotate(-2deg)}
+.polaroid.sp-a img,.polaroid.sp-b img{aspect-ratio:4/5}
+.story-photos{min-height:600px}
+@media (max-width:860px){
+  .note{transform:none;padding:30px 22px 22px}
+  .story-photos{display:block;min-height:0;position:relative;height:118vw;max-height:620px;margin-top:20px}
+  .polaroid.sp-main{width:66%}
+  .polaroid.sp-a{width:44%}
+  .polaroid.sp-b{width:42%;right:4%}
+}
+
+/* especiarias: duas fotos */
+.sec.duo{display:grid;grid-template-rows:1fr 1fr}
+.sec.duo img{height:100%;min-height:0}
+
+/* =================== A viagem com o Kan =================== */
+.journey{background:linear-gradient(var(--sand),#efe7d8);padding-bottom:60px}
+.j-head{text-align:center}
+.j-head .sub{margin:0 auto}
+.j-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;margin-top:20px}
+.j-sticky{position:sticky;top:70px;height:calc(100vh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#jmap{width:100%;height:100%;max-height:calc(100vh - 130px)}
+.j-sea{opacity:0;transition:opacity 1s}
+.j-island{fill:#f6efe4;fill-opacity:0;stroke:#2f5d46;stroke-width:1;stroke-linejoin:round}
+.j-route-base{fill:none;stroke:#b4562b55;stroke-width:1.4;stroke-dasharray:2.5 3.5;stroke-linecap:round;opacity:0;transition:opacity .8s}
+.j-route{fill:none;stroke:var(--cinnamon);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.j-stop circle{fill:#fffaf2;stroke:#2f5d46;stroke-width:1.2;transition:fill .3s,r .3s}
+.j-stop.done circle{fill:var(--cinnamon);stroke:#fffaf2}
+.j-stop text{font:600 8px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#f6efe4;stroke-width:2.6px;opacity:.35;transition:opacity .3s}
+.j-stop.done text{opacity:1}
+.j-van{opacity:0;transition:opacity .4s}
+.j-van .van-body{filter:drop-shadow(0 1.5px 1px #0004)}
+.animal{cursor:pointer;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .4s}
+.animal .ring{fill:#fffaf2;stroke:var(--saffron);stroke-width:1.6}
+.animal.show{opacity:1;animation:popin .5s cubic-bezier(.3,1.6,.5,1)}
+.animal:hover .ring,.animal:focus .ring{stroke:var(--cinnamon);stroke-width:2.4}
+.animal:focus{outline:none}
+@keyframes popin{from{transform:scale(.2)}to{transform:scale(1)}}
+.j-hint{margin:6px 0 0;font:italic 500 .95rem var(--serif);color:var(--ink-2)}
+.a-card{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:min(92%,380px);background:var(--paper);border-radius:16px;box-shadow:0 18px 40px #2a211840;display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;z-index:3;animation:pop .25s}
+.a-card[hidden]{display:none}
+.a-card img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.a-card h3{font-size:1.05rem;margin:2px 0 4px;padding-right:22px}
+.a-card .a-when{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.4}
+.a-card .a-cred{margin:6px 0 0;font-size:.68rem;color:#8a7d70}
+.a-card .a-cred a{color:inherit}
+.a-close{position:absolute;top:8px;right:8px;border:0;background:none;font-size:1rem;cursor:pointer;color:var(--ink-2)}
+.j-steps{list-style:none;margin:0;padding:22vh 0 30vh}
+.j-step{min-height:72vh;display:flex;align-items:center}
+.j-card{background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #2a21181a;opacity:.35;transform:scale(.97);transition:opacity .5s,transform .5s;width:100%}
+.j-step.active .j-card{opacity:1;transform:none}
+.j-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.j-body{padding:18px 22px 20px}
+.j-day{font:italic 500 1rem var(--serif);color:var(--cinnamon)}
+.j-card h3{font-size:1.4rem;margin:.2em 0 .35em}
+.j-card p{margin:0 0 10px;color:var(--ink-2)}
+.j-tip{background:var(--sand);border-left:3px solid var(--saffron);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.93rem;color:var(--ink)!important}
+.j-tip b{color:var(--cinnamon)}
+.j-cred{font-size:.68rem;color:#8a7d70;margin:8px 0 0!important}
+.j-cred a{color:inherit}
+.center{text-align:center}
+@media (max-width:860px){
+  .j-grid{grid-template-columns:1fr;gap:0}
+  .j-map{position:sticky;top:56px;z-index:2;background:#efe7d8;margin:0 -22px;padding:0 22px;height:46vh}
+  .j-sticky{position:static;height:46vh}
+  #jmap{max-height:calc(46vh - 30px)}
+  .j-hint{font-size:.82rem;margin:2px 0 4px}
+  .a-card{bottom:8px;grid-template-columns:72px 1fr}
+  .a-card img{width:72px;height:72px}
+  .j-steps{padding:4vh 0 20vh;position:relative;z-index:1}
+  .j-step{min-height:62vh}
+  .j-card{opacity:1;transform:none}
+  .j-card img{aspect-ratio:16/9}
+}
+
+/* créditos */
+.credits{max-width:760px;margin:14px auto 0;text-align:left;background:none;border:0;padding:0}
+.credits summary{font-size:.8rem;text-align:center;padding:6px 0;color:var(--ink-2)}
+.credits summary::after{content:""}
+.credits ul{font-size:.72rem;columns:2 260px;padding-left:18px}
+.credits a{color:var(--ink-2)}
+
+@media (prefers-reduced-motion:reduce){
+  .j-island{fill-opacity:1}.j-sea,.j-route-base,.j-van{opacity:1}
+  .j-card{opacity:1;transform:none}
+}
+.polaroid{aspect-ratio:auto!important;height:auto;border:0}
+@media (max-width:860px){.j-sticky{position:relative}}
+@media (max-width:860px){
+  .j-map{overflow:hidden;box-shadow:0 8px 14px -10px #2a211840}
+  .j-sticky{height:46vh;justify-content:center;top:auto}
+  #jmap{flex:none;height:calc(46vh - 30px);max-height:none}
+  .j-hint{flex:none}
+}

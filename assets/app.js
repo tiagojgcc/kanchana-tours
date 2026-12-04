@@ -227,6 +227,7 @@
     try { localStorage.setItem('kt-lang', lang); } catch (e) {}
     setWaLinks();
     renderPlan(false);
+    document.dispatchEvent(new CustomEvent('kt-lang', { detail: lang }));
   }
 
   /* ---------- Rota animada no fundo do topo ---------- */
@@ -271,6 +272,12 @@
       b.classList.toggle('show', hero.getBoundingClientRect().bottom < 0);
     }, { passive: true });
   }
+
+  /* partilhado com journey.js */
+  window.KT = {
+    P: P, pathFor: pathFor, T: function (k) { return T(k); },
+    loadPreset: function (name) { route = PRESETS[name].map(function (r) { return { id: r[0], nights: r[1] }; }); renderPlan(true); }
+  };
 
   /* ---------- Arranque ---------- */
   renderReviews();
