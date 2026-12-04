@@ -253,23 +253,12 @@
     var arr = el('text', { x: 380, y: 199, 'text-anchor': 'middle', 'class': 'sk-txt' }, c.layers.near);
     arr.textContent = 'ARRIVALS';
 
-    c.wash('M703,226 L560,192 L560,262 L703,232 Z', '#ffe7a0', .4, 'near', .7);  // faróis
-    var van = 'M700,250 L700,218 C700,210 704,204 712,200 L736,182 C740,179 745,178 750,178 L848,178 C854,178 858,182 858,188 L858,250 Z';
-    c.wash(van, '#ece6da', .95, 'near', .45);
-    c.wash('M712,201 L738,184 L752,184 L752,201 Z' + rect(760, 184, 26, 17) + rect(792, 184, 26, 17) + rect(824, 184, 24, 17), '#2b3a4c', .9, 'near', .5);
-    c.wash(circ(728, 252, 12) + circ(832, 252, 12), '#1a1a1a', .9, 'near', .5);
-    c.ink(van, 'near');
-    c.ink('M712,201 L738,184 L752,184 L752,201 Z', 'near', 'thin');
-    c.ink(rect(760, 184, 26, 17) + rect(792, 184, 26, 17) + rect(824, 184, 24, 17), 'near', 'thin');
-    c.ink('M756,184 L756,248', 'near', 'thin');
-    c.ink(circ(728, 252, 12) + circ(832, 252, 12), 'near');
-    c.wash('M700,221 h7 v6 h-7 Z', '#ffe08a', 1, 'near', .65);
-
-    c.ink(circ(598, 200, 7), 'near');                                   // o Kan, com o cartaz
-    c.ink('M598,207 L598,238 M598,238 L591,262 M598,238 L605,262 M598,214 L586,222 M598,214 L610,222', 'near');
-    c.wash(rect(574, 213, 48, 20), '#fbf6ea', .97, 'near', .6);
-    c.ink(rect(574, 213, 48, 20), 'near', 'thin');
-    var sign = el('text', { x: 598, y: 227, 'text-anchor': 'middle', 'class': 'sk-sign' }, c.layers.near);
+    var kan = c.g('near', 'kanfig');                                    // o Kan, com o cartaz
+    c.ink(circ(598, 200, 7), kan);
+    c.ink('M598,207 L598,238 M598,238 L591,262 M598,238 L605,262 M598,214 L586,222 M598,214 L610,222', kan);
+    c.wash(rect(574, 213, 48, 20), '#fbf6ea', .97, kan, .6);
+    c.ink(rect(574, 213, 48, 20), kan, 'thin');
+    var sign = el('text', { x: 598, y: 227, 'text-anchor': 'middle', 'class': 'sk-sign' }, kan);
     sign.textContent = 'Ayubowan!';
     palm(c, 1090, 262, 1, 'near');
     palm(c, 120, 262, -1, 'near');
@@ -277,65 +266,111 @@
       var t = ease(clamp(q * 1.25));
       plane.setAttribute('transform', 'translate(' + f(110 + t * 420) + ' ' + f(46 + t * 132) + ') rotate(16)');
       arr.style.opacity = sign.style.opacity = clamp((p - .6) / .3);
+      kan.style.opacity = q > .62 ? 0 : 1;                               // já entrou na carrinha
     };
   };
 
-  /* =================== montagem e scroll =================== */
-  var items = [];
-  [].forEach.call(document.querySelectorAll('.sketch[data-scene]'), function (fig) {
-    var id = fig.getAttribute('data-scene');
-    if (!SCENES[id]) return;
-    var svg = el('svg', { viewBox: '0 0 1200 300', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' });
-    fig.insertBefore(svg, fig.firstChild);
-    var c = new Ctx(svg, id, id === 'night' ? '#efe6d2' : null);
+  /* =================== a faixa: a viagem do Kan ao longo da página ===================
+     As cenas ficam lado a lado numa só paisagem. A carrinha avança com o scroll da página;
+     à frente dela o desenho vai-se traçando, atrás fica completo e com aguarela. */
+  var ORDER = ['night', 'sunrise', 'train', 'fishers'];
+  var SW = 1200, TOTAL = SW * ORDER.length, VY = 70, VH = 230, ROAD = 280;
+  var START = 780, END = TOTAL - 170;
+  var host = document.querySelector('.kstrip-view');
+  if (!host) return;
+
+  var svg = el('svg', { viewBox: '0 ' + VY + ' ' + TOTAL + ' ' + VH, preserveAspectRatio: 'xMinYMid meet', 'aria-hidden': 'true', focusable: 'false' });
+  host.appendChild(svg);
+  var allInks = [], allWashes = [], scenes = [];
+  ORDER.forEach(function (id, k) {
+    var g = el('g', { transform: 'translate(' + k * SW + ' 0)', 'class': 'scene sc-' + id }, svg);
+    var c = new Ctx(g, id, id === 'night' ? '#efe6d2' : null);
+    c.svg = svg;
     var upd = SCENES[id](c) || function () {};
-    var nI = c.inks.length;
-    c.inks.forEach(function (e, i) { e.st = i / nI * .58; });
-    var it = { fig: fig, c: c, upd: upd, p: -1, replay: 0, mx: 0, my: 0 };
-    fig.addEventListener('click', function () { it.replay = performance.now(); loop(); });
-    items.push(it);
+    scenes.push({ x0: k * SW, upd: upd });
+    c.inks.forEach(function (e) { allInks.push({ e: e, off: k * SW, v: -1 }); });
+    c.washes.forEach(function (w) { allWashes.push({ e: w.e, op: w.op, off: k * SW, on: null }); });
   });
-  if (!items.length) return;
+  // as cenas guardaram os <defs> no grupo; o clip do comboio procura-os aí
+  /* a estrada, sempre visível: é ela que liga tudo */
+  var road = el('g', { 'class': 'road' }, svg);
+  el('rect', { x: 0, y: ROAD - 4, width: TOTAL, height: 40, fill: '#d9c8a6' }, road);
+  el('path', { d: 'M0,' + (ROAD - 4) + ' L' + TOTAL + ',' + (ROAD - 4), stroke: '#3b2a1d', 'stroke-width': 2, fill: 'none' }, road);
+  el('path', { d: 'M0,' + (ROAD + 12) + ' L' + TOTAL + ',' + (ROAD + 12), stroke: '#fffaf2', 'stroke-width': 2.5, 'stroke-dasharray': '22 18', fill: 'none' }, road);
 
-  function render(it, p, q) {
-    var c = it.c;
-    c.inks.forEach(function (e) { e.style.strokeDashoffset = f(1 - clamp((p - e.st) / .42) || 0) + ''; });
-    c.washes.forEach(function (w) { w.e.style.opacity = f(w.op * clamp((p - w.at) / .3) * 100) / 100; });
-    it.upd(p, q);
-    it.fig.classList.toggle('alive', p >= 1);
-    var dy = (q - .5);
-    var L = c.layers;
-    L.far.outer.setAttribute('transform', 'translate(' + f(it.mx * -5) + ' ' + f(dy * 14 + it.my * -3) + ')');
-    L.mid.outer.setAttribute('transform', 'translate(' + f(it.mx * -11) + ' ' + f(dy * 6 + it.my * -5) + ')');
-    L.near.outer.setAttribute('transform', 'translate(' + f(it.mx * -20) + ' ' + f(it.my * -8) + ')');
-  }
+  /* a carrinha do Kan, de lado, virada para a direita */
+  var van = el('g', { 'class': 'kvan' }, svg);
+  var beam = el('path', { d: 'M61,-21 L230,-56 L230,10 L61,-16 Z', fill: '#ffe7a0', opacity: .45, 'class': 'beam' }, van);
+  var vb = el('g', {}, van);
+  el('rect', { x: -22, y: -59, width: 34, height: 7, rx: 2, fill: '#dcd6ca', stroke: '#3b2a1d', 'stroke-width': 1.6 }, vb); // ar condicionado
+  el('path', { d: 'M-62,-6 L-62,-46 C-62,-50 -59,-53 -54,-53 L32,-53 C39,-53 43,-50 47,-45 L59,-28 C61,-25 62,-22 62,-18 L62,-6 Z', fill: '#fbf8f1', stroke: '#3b2a1d', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, vb);
+  el('path', { d: 'M35,-48 L44,-47 L56,-29 L35,-29 Z', fill: '#33434d' }, vb);
+  [[-54, 22], [-28, 22], [-2, 30]].forEach(function (w) { el('rect', { x: w[0], y: -47, width: w[1], height: 16, rx: 2.5, fill: '#33434d' }, vb); });
+  el('rect', { x: -62, y: -24, width: 124, height: 4.5, fill: '#b4562b' }, vb);
+  el('rect', { x: 57, y: -24, width: 5, height: 6, rx: 1.5, fill: '#e3a33a' }, vb);
+  var wheels = [-38, 38].map(function (cx) {
+    var w = el('g', {}, van);
+    el('circle', { cx: cx, cy: -4, r: 11, fill: '#2a2420' }, w);
+    el('circle', { cx: cx, cy: -4, r: 4.5, fill: '#cfc8bb' }, w);
+    el('path', { d: 'M' + (cx - 8) + ',-4 L' + (cx + 8) + ',-4', stroke: '#2a2420', 'stroke-width': 2 }, w);
+    w.cx = cx; return w;
+  });
 
-  var raf = 0, mouse = [0, 0];
-  function frame() {
-    raf = 0;
-    var vh = innerHeight, now = performance.now(), again = false;
-    items.forEach(function (it) {
-      var b = it.fig.getBoundingClientRect();
-      if (b.bottom < -200 || b.top > vh + 200) return;
-      var p = reduce ? 1 : clamp((vh * .94 - b.top) / (vh * .5));
-      var q = clamp((vh - b.top) / (vh + b.height));
-      if (it.replay) {
-        var k = clamp((now - it.replay) / 1800);
-        p = p * k; if (k < 1) again = true; else it.replay = 0;
-      }
-      if (finePointer && !reduce) {
-        it.mx += (mouse[0] - it.mx) * .08; it.my += (mouse[1] - it.my) * .08;
-        if (Math.abs(mouse[0] - it.mx) > .002 || Math.abs(mouse[1] - it.my) > .002) again = true;
-      }
-      render(it, p, q);
+  /* inks: posição horizontal de cada traço, para saber quando o desenhar */
+  function measure() {
+    allInks.forEach(function (o) {
+      try { var b = o.e.getBBox(); o.x0 = o.off + b.x; o.w = Math.max(160, b.width); } catch (e) { o.x0 = o.off; o.w = 400; }
     });
-    if (again) loop();
+    allWashes.forEach(function (o) {
+      try { var b = o.e.getBBox(); o.cx = o.off + b.x + b.width * .5; } catch (e) { o.cx = o.off + 600; }
+    });
   }
-  function loop() { if (!raf) raf = requestAnimationFrame(frame); }
+  measure();
+
+  var cur = -1, raf = 0, scale = 1, win = 1000, W = 0;
+  function layout() {
+    var r = host.getBoundingClientRect();
+    W = r.width; scale = r.height / VH; win = W / scale;
+    END = Math.min(TOTAL - 170, TOTAL - win + (W - (W < 700 ? 200 : 260)) / scale);   // pára antes da pílula do Kan
+    svg.setAttribute('width', Math.round(TOTAL * scale)); svg.setAttribute('height', Math.round(r.height));
+    cur = -1; tick();
+  }
+  function pageProgress() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    return max > 0 ? clamp(scrollY / max) : 0;
+  }
+  function tick() {
+    raf = 0;
+    var target = START + (END - START) * pageProgress();
+    if (cur < 0 || reduce) cur = target; else cur += (target - cur) * .16;
+    if (Math.abs(target - cur) < .4) cur = target;
+    var vx = cur, lead = Math.min(win * .5, 640);
+    var cam = Math.max(0, Math.min(TOTAL - win, vx - Math.min(win * .3, 420)));
+    svg.style.transform = 'translate3d(' + f(-cam * scale) + 'px,0,0)';
+
+    allInks.forEach(function (o) {
+      var v = reduce ? 0 : 1 - clamp((vx + lead - o.x0) / o.w);
+      v = Math.round(v * 200) / 200;
+      if (v !== o.v) { o.e.style.strokeDashoffset = v; o.v = v; }
+    });
+    allWashes.forEach(function (o) {
+      var on = reduce || vx + lead * .45 > o.cx;
+      if (on !== o.on) { o.e.style.opacity = on ? o.op : 0; o.on = on; }
+    });
+    scenes.forEach(function (sc) {
+      var t = clamp((vx + lead * .6 - sc.x0) / SW);
+      sc.upd(t, clamp((vx - sc.x0 - 200) / (SW - 200)));
+    });
+    var bob = Math.sin(vx / 9) * .8;
+    van.setAttribute('transform', 'translate(' + f(vx) + ' ' + f(ROAD + 6 + bob) + ')');
+    wheels.forEach(function (w) { w.setAttribute('transform', 'rotate(' + f(vx * 2.6 % 360) + ' ' + w.cx + ' -4)'); });
+    beam.style.opacity = vx < SW + 60 ? 1 : 0;
+    document.body.classList.toggle('trip-done', vx > END - 4);
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  }
+  function loop() { if (!raf) raf = requestAnimationFrame(tick); }
   addEventListener('scroll', loop, { passive: true });
-  addEventListener('resize', loop);
-  if (finePointer) addEventListener('pointermove', function (e) {
-    mouse = [e.clientX / innerWidth - .5, e.clientY / innerHeight - .5]; loop();
-  }, { passive: true });
-  frame();
+  addEventListener('resize', layout);
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(host);
+  layout();
 })();

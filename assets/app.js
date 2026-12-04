@@ -224,6 +224,7 @@
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.innerHTML = T(e.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (e) { e.alt = T(e.getAttribute('data-i18n-alt')); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
+    var sel = document.querySelector('.lang-sel'); if (sel) sel.value = lang;
     try { localStorage.setItem('kt-lang', lang); } catch (e) {}
     setWaLinks();
     renderPlan(false);
@@ -265,15 +266,8 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  function floatButton() {
-    var b = document.querySelector('.wa-float');
-    var hero = document.querySelector('.hero');
-    window.addEventListener('scroll', function () {
-      b.classList.toggle('show', hero.getBoundingClientRect().bottom < 0);
-    }, { passive: true });
-  }
 
-  /* partilhado com road.js */
+  /* partilhado */
   window.KT = {
     P: P, pathFor: pathFor, T: function (k) { return T(k); },
     loadPreset: function (name) { route = PRESETS[name].map(function (r) { return { id: r[0], nights: r[1] }; }); renderPlan(true); }
@@ -283,6 +277,8 @@
   renderReviews();
   buildPins();
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.getAttribute('data-lang')); }; });
+  var lsel = document.querySelector('.lang-sel');
+  if (lsel) lsel.onchange = function () { setLang(lsel.value); };
   document.querySelectorAll('[data-preset]').forEach(function (b) {
     b.onclick = function () {
       route = PRESETS[b.getAttribute('data-preset')].map(function (r) { return { id: r[0], nights: r[1] }; });
@@ -298,7 +294,6 @@
   setLang(q || saved || 'en');
   heroRoute();
   reveal();
-  floatButton();
 })();
 
 /* telemóvel: tocar numa opinião mostra o texto completo */
