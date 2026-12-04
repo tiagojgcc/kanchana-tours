@@ -663,3 +663,33 @@ html{scroll-padding-bottom:calc(var(--sh) + 16px)}
 @media (max-width:860px) and (min-height:641px){#plan :is(button,a,input,select){scroll-margin-bottom:calc(var(--sh) + 80px)}}
 .vnote .arr{overflow:visible}
 :is(a,button,input,select,summary,textarea,[tabindex]){scroll-margin-top:76px}
+/* v12: chefe — carrinha em movimento, notas em sequência no telemóvel */
+.van-frame{position:relative}
+.van-photo{animation:vpan 14s ease-in-out infinite alternate}
+@keyframes vpan{from{translate:1.2% 0;scale:1.035}to{translate:-1.2% -1%;scale:1.075}}
+.van-frame .ring,.van-frame .vdots{display:none}
+@media (max-width:860px){
+  .van-stage.js-vc{grid-template-columns:1fr;grid-template-areas:"ph" "nt";row-gap:16px}
+  .van-frame{width:100%;max-width:520px;aspect-ratio:4/3}
+  .van-photo{object-position:50% 58%}
+  .js-vc .vnote{grid-area:nt;border:0;padding:0;text-align:center;justify-items:center;align-self:start;min-height:5.6em}
+  .js-vc .vnote span{max-width:300px}
+  .js-vc .vnote b{font-size:1.3rem}
+  .js-vc .vnote{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+  .js-vc .vnote.cur{opacity:1;transform:none}
+  .js-vc .van-frame .ring{display:block;position:absolute;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);overflow:visible;fill:none;stroke:#f3c96b;stroke-width:2.6;stroke-linecap:round;pointer-events:none;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease;filter:drop-shadow(0 1px 1px #0006)}
+  .js-vc .van-frame .ring path{stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+  .js-vc .van-frame .ring.draw path{animation:rdraw 1s .5s ease forwards}
+  .js-vc .van-frame .vdots{display:flex;gap:6px;position:absolute;left:14px;bottom:12px}
+  .vdots i{width:7px;height:7px;border-radius:50%;background:#fff8;box-shadow:0 0 2px #0005}
+  .vdots i.on{background:#fff}
+  .van-stage.js-vc{cursor:pointer}
+}
+@keyframes rdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.van-photo{animation:none}}
+/* bandeira: leão em dourado e grená, as cores da bandeira */
+.faq::before{background:#8d153a;opacity:.1}
+@media (max-width:860px){
+  .contact::before{content:"";position:absolute;right:-36px;bottom:-24px;top:auto;width:210px;aspect-ratio:386.7/426.6;background:#f6b40e;-webkit-mask:url(../images/lk-lion.svg) center/contain no-repeat;mask:url(../images/lk-lion.svg) center/contain no-repeat;filter:none;opacity:.16;pointer-events:none}
+}
+@media (max-width:860px){.isle-img img{scale:1.22;transform-origin:70% 62%}.contact::before{opacity:.13}}

@@ -33,7 +33,7 @@
       a.innerHTML =
         '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" role="img" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
         (r.t ? '<h3></h3>' : '') + '<p></p>' +
-        '<div class="meta"><span class="who"></span><span><span class="src ' + r.s + '">' + SRC[r.s] + '</span> · ' + r.d + '</span></div>';
+        '<div class="meta"><span class="who"></span><span><span class="src ' + r.s + '">' + SRC[r.s] + '</span> · <span class="rd" data-d="' + r.d + '">' + r.d + '</span></span></div>';
       if (r.t) a.querySelector('h3').textContent = r.t.replace(/Sri Lanka/g, 'Sri\u00a0Lanka');
       a.querySelector('p').textContent = '“' + r.p.replace(/Sri Lanka/g, 'Sri\u00a0Lanka') + '”';
       a.querySelector('p').lang = 'en'; if (r.t) a.querySelector('h3').lang = 'en';
@@ -135,6 +135,23 @@
       var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
       var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
       var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      // desviar a curva de lugares que não estão na rota (para não parecerem paragens)
+      Object.keys(P).forEach(function (k) {
+        if (ids.indexOf(k) >= 0 || P[k].base) return;
+        var q = P[k];
+        for (var it = 0; it < 4; it++) {
+          var best = 1e9, bx = 0, by = 0;
+          for (var t = .1; t <= .9; t += .05) {
+            var u = 1 - t, x = u*u*u*p1.x + 3*u*u*t*c1x + 3*u*t*t*c2x + t*t*t*p2.x, y = u*u*u*p1.y + 3*u*u*t*c1y + 3*u*t*t*c2y + t*t*t*p2.y;
+            var dd = Math.hypot(x - q.x, y - q.y); if (dd < best) { best = dd; bx = x; by = y; }
+          }
+          if (best >= 10) break;
+          var vx = bx - q.x, vy = by - q.y, vl = Math.hypot(vx, vy);
+          if (vl < .01) { vx = p2.y - p1.y; vy = p1.x - p2.x; vl = Math.hypot(vx, vy) || 1; }
+          var push = (11 - best) * 1.4;
+          c1x += vx / vl * push; c1y += vy / vl * push; c2x += vx / vl * push; c2y += vy / vl * push;
+        }
+      });
       d += ' C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2.x + ',' + p2.y;
     }
     return d;
@@ -287,6 +304,11 @@
     if (location.search.indexOf('lang=') >= 0) try { history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash); } catch (e) {}
     setWaLinks();
     renderPlan(false);
+    var loc = { en: 'en-GB', pt: 'pt-PT', es: 'es-ES', fr: 'fr-FR', si: 'si-LK' }[lang];
+    document.querySelectorAll('.rd').forEach(function (e) {
+      var d = new Date(e.getAttribute('data-d').replace(' ', ' 1, '));
+      try { e.textContent = isNaN(d) ? e.getAttribute('data-d') : d.toLocaleDateString(loc, { month: lang === 'pt' ? 'long' : 'short', year: 'numeric' }); } catch (x) {}
+    });
     document.dispatchEvent(new CustomEvent('kt-lang', { detail: lang }));
   }
 
@@ -308,6 +330,32 @@
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', upd);
     upd();
+    /* telemóvel: uma nota de cada vez, com um círculo desenhado na parte da carrinha */
+    var mq = matchMedia('(max-width:860px)'), ring = st.querySelector('.ring'), dots = st.querySelectorAll('.vdots i');
+    var order = [0, 1, 3, 2], spots = { v1: [22, 10, 56, 26], v2: [36, 22, 30, 16], v3: [76, 18, 22, 28], v4: [84, 36, 15, 34] };
+    var k = 0, timer = null, seen = false;
+    function show(j) {
+      k = (j + order.length) % order.length;
+      var n = notes[order[k]], c = n.className.match(/v[1-4]/)[0], sp = spots[c];
+      notes.forEach(function (x) { x.classList.toggle('cur', x === n); });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === k); });
+      st.style.setProperty('--rx', sp[0] + '%'); st.style.setProperty('--ry', sp[1] + '%');
+      st.style.setProperty('--rw', sp[2] + '%'); st.style.setProperty('--rh', sp[3] + '%');
+      ring.classList.remove('draw'); void ring.getBoundingClientRect(); ring.classList.add('draw');
+    }
+    function play() { clearInterval(timer); timer = setInterval(function () { show(k + 1); }, 4200); }
+    function setup() {
+      var on = mq.matches && !reduce;
+      st.classList.toggle('js-vc', on);
+      if (!on) { clearInterval(timer); notes.forEach(function (x) { x.classList.remove('cur'); }); return; }
+      show(k); if (seen) play();
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen = e.isIntersecting; if (st.classList.contains('js-vc')) { if (seen) { show(k); play(); } else clearInterval(timer); } });
+    }, { threshold: .4 }).observe(st);
+    st.addEventListener('click', function () { if (st.classList.contains('js-vc')) { show(k + 1); play(); } });
+    (mq.addEventListener ? mq.addEventListener('change', setup) : mq.addListener(setup));
+    setup();
   }
 
   /* ---------- Aparecer ao fazer scroll ---------- */
