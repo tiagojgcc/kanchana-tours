@@ -300,3 +300,9 @@
   reveal();
   floatButton();
 })();
+
+/* telemóvel: tocar numa opinião mostra o texto completo */
+document.addEventListener('click', function (e) {
+  var r = e.target.closest && e.target.closest('.rev');
+  if (r && !e.target.closest('a')) r.classList.toggle('open');
+});

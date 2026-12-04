@@ -342,3 +342,22 @@ main > section > *:not(.hero-route){position:relative;z-index:5}
   .road-card img{width:72px;height:72px}
 }
 @media (prefers-reduced-motion:reduce){.road-animal.show,.road-bubble.on{animation:none}}
+
+/* =================== telemóvel: página mais curta =================== */
+@media (max-width:700px){
+  /* porquê: 2×2 compacto */
+  .why-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .why-item{padding:14px 13px}
+  .why-item h3{font-size:.98rem}
+  .why-item p{font-size:.85rem;line-height:1.45}
+  /* tours, segredos e opiniões: deslizar para o lado */
+  .tour-grid,.sec-grid,.rev-list{display:flex;columns:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-22px;margin-right:-22px;padding:4px 22px 16px;scroll-padding:0 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tour-grid::-webkit-scrollbar,.sec-grid::-webkit-scrollbar,.rev-list::-webkit-scrollbar{display:none}
+  .tour-grid>*{flex:0 0 84%;scroll-snap-align:start}
+  .sec-grid>*{flex:0 0 66%;scroll-snap-align:start}
+  .rev-list>.rev{flex:0 0 86%;margin:0;scroll-snap-align:start}
+  .rev p{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .rev.open p{-webkit-line-clamp:unset;display:block}
+  /* ilha do topo: mais leve atrás do texto */
+  .hero-route{opacity:.28}
+}
