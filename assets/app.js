@@ -252,29 +252,24 @@
     document.dispatchEvent(new CustomEvent('kt-lang', { detail: lang }));
   }
 
-  /* ---------- Rota animada no fundo do topo ---------- */
-  function heroRoute() {
-    var p = document.getElementById('heroRoute');
-    var ids = ['airport'].concat(PRESETS.tiago.map(function (r) { return r[0]; }), ['airport']);
-    p.setAttribute('d', pathFor(ids));
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var L = p.getTotalLength();
-    p.style.strokeDasharray = '3 4';
-    // "desenha" a rota revelando-a com uma máscara de traço
-    var mask = p.cloneNode();
-    mask.removeAttribute('id');
-    mask.setAttribute('class', '');
-    mask.style.cssText = 'fill:none;stroke:#b4562b;stroke-width:2.4;stroke-linecap:round;opacity:.9';
-    mask.style.strokeDasharray = '14 ' + L;
-    p.parentNode.appendChild(mask);
-    var t0 = null;
-    function step(t) {
-      if (!t0) t0 = t;
-      var k = ((t - t0) / 16000) % 1;
-      mask.style.strokeDashoffset = (-k * (L + 14)).toFixed(1);
-      requestAnimationFrame(step);
+  /* ---------- Carrinha: aproxima-se com o scroll ---------- */
+  function vanMotion() {
+    var st = document.querySelector('.van-stage'); if (!st) return;
+    var img = st.querySelector('.van-photo'), word = st.querySelector('.van-word'), specs = st.querySelectorAll('.spec');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, ticking = false;
+    function upd() {
+      ticking = false;
+      var r = st.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .55 + r.height * .5)));
+      if (!reduce) {
+        img.style.setProperty('--vz', (1.16 - .16 * p).toFixed(4));
+        word.style.transform = 'translate(calc(-50% + ' + ((.5 - p) * 30).toFixed(2) + 'vw),-50%)';
+      }
+      specs.forEach(function (s, i) { if (p > .25 + i * .1) s.classList.add('in'); });
     }
-    requestAnimationFrame(step);
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd);
+    upd();
   }
 
   /* ---------- Aparecer ao fazer scroll ---------- */
@@ -310,7 +305,7 @@
   var q = new URLSearchParams(location.search).get('lang');
   var saved = null; try { saved = localStorage.getItem('kt-lang'); } catch (e) {}
   setLang(q || saved || 'en');
-  heroRoute();
+  vanMotion();
   reveal();
 })();
 
