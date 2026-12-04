@@ -34,8 +34,8 @@
         '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
         (r.t ? '<h3></h3>' : '') + '<p></p>' +
         '<div class="meta"><span class="who"></span><span><span class="src ' + r.s + '">' + SRC[r.s] + '</span> · ' + r.d + '</span></div>';
-      if (r.t) a.querySelector('h3').textContent = r.t;
-      a.querySelector('p').textContent = '“' + r.p + '”';
+      if (r.t) a.querySelector('h3').textContent = r.t.replace(/Sri Lanka/g, 'Sri\u00a0Lanka');
+      a.querySelector('p').textContent = '“' + r.p.replace(/Sri Lanka/g, 'Sri\u00a0Lanka') + '”';
       a.querySelector('p').lang = 'en'; if (r.t) a.querySelector('h3').lang = 'en';
       a.querySelector('.who').textContent = r.n;
       var mo = document.createElement('button'); mo.type = 'button'; mo.className = 'more'; mo.setAttribute('aria-expanded', 'false'); mo.innerHTML = '<span class="m1" data-i18n="rev.more"></span><span class="m2" data-i18n="rev.less"></span>'; a.insertBefore(mo, a.querySelector('.meta'));
@@ -122,6 +122,8 @@
     if (i >= 0) route.splice(i, 1);
     else route.push({ id: id, nights: ['dambulla', 'polonnaruwa', 'galle', 'pinnawala', 'nuwaraeliya'].indexOf(id) >= 0 ? 0 : 1 });
     renderPlan(true);
+    var pn = document.getElementById('placeNote');
+    if (matchMedia('(max-width:860px)').matches && !pn.hidden) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function pathFor(ids) {
@@ -250,7 +252,7 @@
     });
     if (air) lines.push('-> Back to the airport');
     lines.push('', 'Total: ' + n + ' nights / ' + (n + 1) + ' days', '', 'Could you send me your advice and a price? Thank you!');
-    if (lang !== 'en' && lang !== 'si') lines.push('(I speak ' + LANG_NAME[lang] + ', but English is fine.)');
+    if (lang !== 'en' && lang !== 'si') lines[0] += ' (I speak ' + LANG_NAME[lang] + ', but English is fine.)';
     return lines.join('\n');
   }
 
@@ -282,6 +284,7 @@
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang); });
     var sel = document.querySelector('.lang-sel'); if (sel) sel.value = lang;
     try { localStorage.setItem('kt-lang', lang); } catch (e) {}
+    if (location.search.indexOf('lang=') >= 0) try { history.replaceState(null, '', location.pathname + '?lang=' + lang + location.hash); } catch (e) {}
     setWaLinks();
     renderPlan(false);
     document.dispatchEvent(new CustomEvent('kt-lang', { detail: lang }));
@@ -339,7 +342,7 @@
   });
   var q = new URLSearchParams(location.search).get('lang');
   var saved = null; try { saved = localStorage.getItem('kt-lang'); } catch (e) {}
-  setLang(q || saved || 'en');
+  setLang(LANGS.indexOf(q) >= 0 ? q : (saved || 'en'));
   vanMotion();
   reveal();
 })();

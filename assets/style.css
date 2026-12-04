@@ -170,7 +170,7 @@ section.wrap{padding-left:22px;padding-right:22px}
 .pin .dot{fill:var(--paper);stroke:var(--tea);stroke-width:1.4;transition:r .2s}
 .pin text{font:600 8.5px var(--sans);fill:var(--ink);paint-order:stroke;stroke:#f6efe4;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none}
 .pin.on .dot{fill:var(--cinnamon);stroke:var(--paper)}
-.pin .num{font:700 6.5px var(--sans);fill:#fff;stroke:none;text-anchor:middle;dominant-baseline:central}
+.nums .num{font:700 6.5px var(--sans);fill:#fff;stroke:none;text-anchor:middle;dominant-baseline:central}
 .pin:hover .dot,.pin:focus .dot{stroke-width:2.2}
 .pin:focus{outline:none}
 .pin:focus-visible .dot{stroke:var(--saffron);stroke-width:2.6}
@@ -559,7 +559,7 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
 .kicker,.voices span,.brand-sub,.ideas-k,.vnote b,.link,.place-note small,.theme-note b{color:var(--cinnamon-ink)}
 .brand-sub{font-size:.62rem}
 .rev .src.g{color:#1967d2}
-.pin .num{font-size:7.5px}
+.nums .num{font-size:7.5px}
 .pin:focus-visible .dot{stroke:var(--ink);stroke-width:2.6}
 .pin:focus-visible .hit{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2}
 .check{min-height:28px}
@@ -655,3 +655,9 @@ h1,h2,h3,.foot p{text-wrap:balance}
 @media (min-width:861px){.theme-note .dn{display:none}}
 .nums{pointer-events:none}
 .rev button.more{background:none;border:0;padding:6px 0 0;cursor:pointer;text-align:left}
+.place-note{scroll-margin-bottom:calc(var(--sh) + 84px)}
+@media (pointer:coarse) and (min-width:600px){.lang button{min-height:40px;min-width:40px}}
+.rev button.more{padding:10px 0;margin:-4px 0 -10px}
+.vnote .arr .hl{opacity:.45;stroke-width:3.5}
+html{scroll-padding-bottom:calc(var(--sh) + 16px)}
+@media (max-width:860px) and (min-height:641px){#plan :is(button,a,input,select){scroll-margin-bottom:calc(var(--sh) + 80px)}}
