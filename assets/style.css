@@ -874,3 +874,36 @@ h1 em,h2 em,.note h2 em{font-style:normal;font-weight:inherit;color:var(--cinnam
 @media (min-width:861px){
   .plan-panel:has(.empty:not([hidden])){align-self:center}
   .map-box #map{max-height:max(440px,calc(100vh - 76px - var(--sh) - 120px))}}
+/* v17 · círculos da carrinha no telemóvel: sempre completos (a animação de traço ficava a meio) */
+@media (max-width:860px){
+  .js-vc .van-frame .ring path{stroke-dasharray:none;stroke-dashoffset:0;animation:none!important}
+  .js-vc .van-frame .ring{opacity:0;stroke-width:3}
+  .js-vc .van-frame .ring.draw{animation:rpop .5s .45s ease-out forwards}
+  .van-stage.paused .ring{animation:none!important;opacity:1}
+}
+@keyframes rpop{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+/* v17 · a paleta é a bandeira: bordeaux, verde, laranja e dourado, sobre o fundo quente */
+.topbar{background:var(--fl-m)}
+.topbar::after{background:linear-gradient(90deg,var(--fl-g) 0 14%,var(--fl-o) 14% 28%,var(--fl-y) 28% 100%);box-shadow:none}
+.topbar .brand-name{color:#fff}
+.topbar .brand-sub{color:var(--fl-y)}
+.nav a{background:transparent;border-color:#ffffff59;color:#fff}
+.nav a:hover{background:#ffffff1f;color:#fff}
+.nav a.nav-cta{background:var(--fl-y);border-color:var(--fl-y);color:#2a2118}
+.nav a.nav-cta:hover{background:#ffd062;color:#2a2118}
+@media (max-width:860px){.menu-btn{background:var(--fl-y);color:#2a2118}}
+.reviews{background:#7a1232}
+.reviews::before{opacity:.2}
+.reviews .kicker{color:var(--fl-y)}
+.reviews,.story,.contact{border-top:5px solid var(--fl-y);border-bottom:5px solid var(--fl-y)}
+.van{background:#fbe9c8}
+.rtab[aria-selected="true"]{background:var(--fl-g);border-color:var(--fl-g)}
+.rcount{background:var(--fl-o)}
+.foot{background:var(--fl-m);color:#f6efe4;border-image:none;border-top:5px solid var(--fl-y)}
+.foot a{color:#fff}
+/* a bandeira em grande, em marca de água, atrás da abertura */
+section.hero{position:relative;overflow:hidden}
+section.hero::before{content:""!important;display:block;position:absolute;inset:0;transform:none;-webkit-mask:none;mask:none;width:auto;aspect-ratio:auto;
+  background:url(../images/lk-flag.svg) center/cover no-repeat;opacity:.1;pointer-events:none;z-index:0}
+section.hero>*{position:relative;z-index:1}
+@media (max-width:860px){section.hero::before{inset:8px 8px auto 8px;height:auto;aspect-ratio:2/1;background-size:100% 100%;border-radius:10px;opacity:.13}}
