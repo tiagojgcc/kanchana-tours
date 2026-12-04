@@ -661,3 +661,5 @@ h1,h2,h3,.foot p{text-wrap:balance}
 .vnote .arr .hl{opacity:.45;stroke-width:3.5}
 html{scroll-padding-bottom:calc(var(--sh) + 16px)}
 @media (max-width:860px) and (min-height:641px){#plan :is(button,a,input,select){scroll-margin-bottom:calc(var(--sh) + 80px)}}
+.vnote .arr{overflow:visible}
+:is(a,button,input,select,summary,textarea,[tabindex]){scroll-margin-top:76px}

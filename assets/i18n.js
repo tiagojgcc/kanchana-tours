@@ -64,7 +64,7 @@ pt: {
   "story.kicker":"Uma história de quem viajou com o Kan",
   "story.title":"Almoço com a <em>família</em> do Kan",
   "story.p1":"Somos um grupo de amigos de Portugal. Em dezembro de 2026 o Kan levou-nos pelo Sri Lanka durante duas semanas — de Sigiriya às montanhas do chá, a Yala e à costa sul.",
-  "story.p2":"A meio da viagem convidou-nos para casa da família, em Kandy. A família tinha preparado uma mesa cheia de arroz e caril, descascou mangas e ananás para nós e recebeu-nos como velhos amigos. Nunca vamos esquecer.",
+  "story.p2":"A meio da viagem convidou-nos para casa da família, em Kandy. Tinham preparado uma mesa cheia de arroz e caril, descascaram mangas e ananás para nós e receberam-nos como velhos amigos. Nunca vamos esquecer.",
   "story.p3":"O Kan é assim: humilde, honesto e sempre atento a nós. Sabe onde comprar canela do Ceilão e especiarias a sério, que cascatas merecem o desvio e os miradouros onde os autocarros de turistas nunca param.",
   "story.sign":"— Tiago e amigos, Portugal · <span class=\"nw\">dezembro de 2026</span>","doc.title":"Kanchana Tours · Motorista e guia privado no Sri Lanka",
   "tours.kicker":"O que o Kan oferece","tours.title":"Três formas de viajar com o Kan",
@@ -166,7 +166,7 @@ fr: {
   "story.kicker":"L'histoire de ses voyageurs",
   "story.title":"Un déjeuner dans la <em>famille</em> de Kan",
   "story.p1":"Nous sommes un groupe d'amis portugais. En décembre 2026, Kan nous a fait découvrir le Sri Lanka pendant deux semaines : de Sigiriya aux collines de thé, à Yala et sur la côte sud.",
-  "story.p2":"À mi-parcours, il nous a invités dans sa famille, à Kandy. Ils avaient préparé une table couverte de riz au curry, épluché des mangues et de l'ananas pour nous, et nous ont accueillis comme de vieux amis. Nous ne l'oublierons jamais.",
+  "story.p2":"À mi-parcours, il nous a invités dans sa famille, à Kandy. Ils avaient préparé une table couverte de riz et curry, épluché des mangues et de l'ananas pour nous, et nous ont accueillis comme de vieux amis. Nous ne l'oublierons jamais.",
   "story.p3":"C'est ça, Kan : humble, honnête et toujours attentif. Il sait où acheter la vraie cannelle de Ceylan et les épices, quelles cascades valent le détour et les points de vue où les cars de touristes ne s'arrêtent jamais.",
   "story.sign":"— Tiago et ses amis, Portugal · <span class=\"nw\">décembre 2026</span>","doc.title":"Kanchana Tours · Chauffeur et guide privé au Sri Lanka",
   "tours.kicker":"Ce que propose Kan","tours.title":"Trois façons de voyager avec Kan",
@@ -180,7 +180,7 @@ fr: {
   "sec.1t":"Vraies épices de Ceylan","sec.1p":"Où acheter la vraie cannelle, la cardamome et le curry : bonne qualité, prix honnête.",
   "sec.2t":"Points de vue","sec.2p":"Rochers au lever du soleil, panoramas sur le thé et coins tranquilles loin de la foule.",
   "sec.3t":"Cascades et train","sec.3p":"Les cascades qui valent le détour, et où prendre le célèbre train des montagnes.",
-  "sec.4t":"Fruits et pauses repas","sec.4p":"Noix de coco royales, mangues et les adresses de riz au curry où mangent les chauffeurs.",
+  "sec.4t":"Fruits et pauses repas","sec.4p":"Noix de coco royales, mangues et les adresses de riz et curry où mangent les chauffeurs.",
   "rev.kicker":"Avis","rev.title":"Ce qu'en disent les voyageurs","rev.talk":"Les voyageurs parlent de :",
   "rev.note":"Avis réels de Tripadvisor et Google, dans leur langue d'origine (anglais). Mis à jour en décembre 2026.",
   "rev.ta":"Lire tous les avis sur Tripadvisor","rev.g":"Voir Kan sur Google",
@@ -203,7 +203,7 @@ fr: {
   "contact.base":"Basé à Raddolugama, près de l'aéroport de Colombo (Katunayake)",
   "foot.made":"Fait avec gratitude par un voyageur devenu ami.",
   "foot.credits":"Photos © Kanchana Tours et voyageurs · Carte : Natural Earth (domaine public) · Lion : flag-icons (MIT)",
-  "alt.hero":"Kan devant le rocher de Sigiriya","alt.family":"La famille de Kan avec des voyageurs chez elle, à Kandy","alt.lunch":"Un déjeuner maison de riz au curry","alt.kitchen":"La famille de Kan préparant des fruits frais","alt.ninearch":"Train sur le pont des Neuf Arches à Ella","alt.elephant":"Éléphant sauvage lors d'un safari","alt.airport":"Kan accueillant un groupe à l'aéroport de Colombo","alt.van":"Le minibus Toyota HiAce blanc de Kan","alt.cinnamon":"Bâtons de cannelle de Ceylan","alt.pidurangala":"Kan au point de vue de Pidurangala face à Sigiriya","alt.train":"Le train des montagnes sur un pont","alt.fruit":"Étal de fruits avec ananas et bananes","alt.ella":"Kan avec des voyageurs sur un point de vue près d'Ella"
+  "alt.hero":"Kan devant le rocher de Sigiriya","alt.family":"La famille de Kan avec des voyageurs chez elle, à Kandy","alt.lunch":"Un déjeuner maison de riz et curry","alt.kitchen":"La famille de Kan préparant des fruits frais","alt.ninearch":"Train sur le pont des Neuf Arches à Ella","alt.elephant":"Éléphant sauvage lors d'un safari","alt.airport":"Kan accueillant un groupe à l'aéroport de Colombo","alt.van":"Le minibus Toyota HiAce blanc de Kan","alt.cinnamon":"Bâtons de cannelle de Ceylan","alt.pidurangala":"Kan au point de vue de Pidurangala face à Sigiriya","alt.train":"Le train des montagnes sur un pont","alt.fruit":"Étal de fruits avec ananas et bananes","alt.ella":"Kan avec des voyageurs sur un point de vue près d'Ella"
 },
 
 /* සිංහල — කරුණාකර ප්‍රකාශයට පත් කිරීමට පෙර ස්වදේශීය කථිකයෙකු ලවා සමාලෝචනය කරන්න */

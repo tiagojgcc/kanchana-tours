@@ -31,7 +31,7 @@
       var a = document.createElement('article');
       a.className = 'rev reveal';
       a.innerHTML =
-        '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
+        '<div class="' + (r.s === 'ta' ? 'dots' : 'stars') + '" role="img" aria-label="5/5">' + (r.s === 'ta' ? '●●●●●' : '★★★★★') + '</div>' +
         (r.t ? '<h3></h3>' : '') + '<p></p>' +
         '<div class="meta"><span class="who"></span><span><span class="src ' + r.s + '">' + SRC[r.s] + '</span> · ' + r.d + '</span></div>';
       if (r.t) a.querySelector('h3').textContent = r.t.replace(/Sri Lanka/g, 'Sri\u00a0Lanka');
