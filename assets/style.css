@@ -518,7 +518,7 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
 .kstrip{pointer-events:auto}
 .pin text:not(.num){pointer-events:auto;cursor:pointer}
 .stops li{grid-template-columns:26px minmax(0,1fr) auto auto;column-gap:8px}
-.stops .nm{overflow-wrap:anywhere;min-width:0}
+.stops .nm{overflow-wrap:break-word;min-width:0}
 .stops .nights{gap:4px}
 .stops .nights button,.stops .rm{width:34px;height:34px}
 .stops .rm{margin-left:6px}
@@ -547,7 +547,7 @@ body{padding-bottom:calc(var(--sh) + env(safe-area-inset-bottom))}
   .van-frame{width:min(270px,72vw)}
   .vnote.r .arr{transform:rotate(62deg)}
 }
-@media (max-width:380px){
+@media (max-width:440px){
   .stops .nights{grid-column:2/-1;grid-row:2}
   .stops .ds{grid-row:3}
   .stops .rm{grid-column:4;grid-row:1}
@@ -579,7 +579,7 @@ html,body{overflow-x:clip}
 @media (max-width:860px) and (max-height:640px){#sendPlan{position:static}}
 .stops .nights .u{min-width:4.6em;text-align:left}
 .stops .ds{background:none;border:0;padding:0;font:inherit;text-align:left;color:var(--ink-2);font-size:.8rem;line-height:1.4}
-@media (max-width:1180px){.map-box #map{max-height:calc(100vh - 76px - var(--sh) - 290px)}}
+@media (min-width:861px) and (max-width:1180px){.map-box #map{max-height:max(380px,calc(100vh - 76px - var(--sh) - 290px))}}
 .rev.open .more{display:block}
 .rev .more .m2,.rev.open .more .m1{display:none}
 .rev.open .more .m2{display:inline}
@@ -622,3 +622,36 @@ html,body{overflow-x:clip}
 .chip small::before{content:"· "}
 @media (max-width:480px){.chip small{display:block;font-size:.8rem;opacity:.85}.chip small::before{content:none}}
 @media (min-width:1101px){.faq::before{right:calc((820px - 100vw)/2 + 40px);width:min(240px,calc((100vw - 820px)/2 - 80px));top:60px}}
+
+/* v10: UX ronda 3 */
+.chip.edited{border-style:dashed;background:var(--paper);color:var(--tea)}
+.theme-note a{color:var(--tea);font-weight:600;white-space:nowrap}
+#clear{padding:12px 8px;margin:-12px -8px}
+@media (max-width:860px){.stops{margin-bottom:70px}}
+@media (max-width:860px) and (max-height:640px){.stops{margin-bottom:12px}}
+.stops{scroll-margin-top:90px}
+/* v11: design ronda 3 */
+.vnote .arr{width:170px;height:100px;opacity:1}
+.vnote .arr path{transition-delay:.2s}
+.vnote .arr .hd{transition-delay:1.05s;transition-duration:.3s}
+.vnote .arr .hl{stroke:#fbf6ea;stroke-width:4.5;opacity:.75}
+.vnote.l .arr{right:-182px;left:auto;top:-10px}
+.vnote.r .arr{left:-182px;right:auto;top:-10px}
+.vnote.v2 .arr,.vnote.v4 .arr{top:-84px}
+.v1 .arr{stroke-width:1.5}.v2 .arr{stroke-width:1.8}.v3 .arr{stroke-width:1.4}.v4 .arr{stroke-width:1.7}
+.vnote .arr .hl{stroke-width:4.5}
+.van-stage{position:relative}
+@media (max-width:860px){.faq::before{display:none}}
+@media (min-width:861px) and (max-width:1100px){.faq::before{right:0;top:18px;width:80px;opacity:.08}}
+.note h2 em{color:var(--cinnamon)}
+.tour{display:flex;flex-direction:column}.tour .link{margin-top:auto}
+h1,h2,h3,.foot p{text-wrap:balance}
+.score small span{white-space:nowrap}
+@media (max-width:480px){.presets .chip{border-radius:14px}}
+@media (max-width:860px){.v2,.v4{border-top:1px solid #9a452133;padding-top:16px}}
+@media (min-width:861px){.strip{padding-inline-start:max(22px,calc((100vw - 1096px)/2));scroll-padding-inline-start:max(22px,calc((100vw - 1096px)/2))}}
+@media (min-width:600px) and (max-width:860px){.map-box #map{max-height:max(420px,70svh)}}
+.stops .nights button[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (min-width:861px){.theme-note .dn{display:none}}
+.nums{pointer-events:none}
+.rev button.more{background:none;border:0;padding:6px 0 0;cursor:pointer;text-align:left}
