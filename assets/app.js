@@ -117,6 +117,7 @@
     });
   }
 
+  var fromGuide = false;
   function toggle(id) {
     var i = route.findIndex(function (r) { return r.id === id; });
     edited = !!theme;
@@ -125,7 +126,7 @@
     else route.push({ id: id, nights: ['dambulla', 'polonnaruwa', 'galle', 'pinnawala', 'nuwaraeliya'].indexOf(id) >= 0 ? 0 : 1 });
     renderPlan(true);
     var pn = document.getElementById('placeNote');
-    if (matchMedia('(max-width:860px)').matches && !pn.hidden) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (!fromGuide && matchMedia('(max-width:860px)').matches && !pn.hidden) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function pathFor(ids) {
@@ -287,7 +288,7 @@
       b.setAttribute('aria-pressed', k >= 0);
       b.textContent = k >= 0 ? T('guide.in') + ' · ' + T('guide.stop').replace('{n}', k + 1) : '+ ' + T('guide.add');
       b.setAttribute('aria-label', (k >= 0 ? T('guide.in') : T('guide.add')) + ': ' + P[id].n);
-      b.onclick = function () { toggle(id); var nb = document.querySelector('.gcard .gadd[data-id="' + id + '"]'); if (nb) nb.focus({ preventScroll: true }); };
+      b.onclick = function () { var y0 = this.getBoundingClientRect().top; fromGuide = true; toggle(id); fromGuide = false; var nb = document.querySelector('.gcard .gadd[data-id="' + id + '"]'); if (nb) { nb.focus({ preventScroll: true }); var dy = nb.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) scrollBy({ top: dy, behavior: 'instant' }); } };
       b.setAttribute('data-id', id);
       box.appendChild(card);
     });
@@ -407,7 +408,7 @@
     function play() { steps = 0; clearInterval(timer); if (paused) return; timer = setInterval(function () { show(k + 1); if (++steps >= order.length * 2 - 1) clearInterval(timer); }, 4200); }
     function setup() {
       reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var on = mq.matches && !reduce;
+      var on = false;   // sem carrossel nem círculos: no telemóvel as quatro notas ficam sempre à vista
       st.classList.toggle('js-vc', on);
       if (!on) { clearInterval(timer); notes.forEach(function (x) { x.classList.remove('cur'); }); return; }
       show(k); if (seen) play();
@@ -478,7 +479,13 @@
   reveal();
   /* desempenho: as pequenas animações da faixa só correm enquanto se faz scroll */
   var stopT = 0;
-  function atTop() { document.body.classList.toggle('at-top', scrollY < 40); }
+  var planSec = document.getElementById('plan'), emptyEl = document.getElementById('empty');
+  function atTop() {
+    document.body.classList.toggle('at-top', scrollY < 40);
+    // dentro do planeador com rota feita: só fica o botão de mandar o plano (sem faixa nem botão do Kan por cima)
+    var r = planSec.getBoundingClientRect(), mid = innerHeight * .6;
+    document.body.classList.toggle('in-plan', !!emptyEl && emptyEl.hidden && r.top < mid && r.bottom > mid);
+  }
   atTop();
   addEventListener('scroll', function () {
     atTop();
@@ -486,6 +493,9 @@
     clearTimeout(stopT); stopT = setTimeout(function () { document.body.classList.remove('scrolling'); stopT = 0; }, 1500);
   }, { passive: true });
 })();
+
+/* telemóvel: as opiniões ficam em lista; um botão mostra as restantes */
+(function () { var b = document.getElementById('revAll'), l = document.getElementById('revList'); if (b && l) b.addEventListener('click', function () { l.classList.add('all'); b.hidden = true; var n = l.children[3]; if (n) { n.setAttribute('tabindex', '-1'); n.focus({ preventScroll: true }); } }); })();
 
 /* telemóvel: tocar numa opinião mostra o texto completo */
 document.addEventListener('click', function (e) {

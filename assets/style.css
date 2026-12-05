@@ -907,3 +907,87 @@ section.hero::before{content:""!important;display:block;position:absolute;inset:
   background:url(../images/lk-flag.svg) center/cover no-repeat;opacity:.1;pointer-events:none;z-index:0}
 section.hero>*{position:relative;z-index:1}
 @media (max-width:860px){section.hero::before{inset:8px 8px auto 8px;height:auto;aspect-ratio:2/1;background-size:100% 100%;border-radius:10px;opacity:.13}}
+/* v18 · abertura sem vermelho; telemóvel sem carrosséis que prendem o dedo; carrinha sem círculos */
+.topbar{background:#f6efe4f7}
+.topbar::after{background:var(--ribbon)}
+.topbar .brand-name{color:var(--ink)}
+.topbar .brand-sub{color:var(--fl-g)}
+.nav a{background:var(--paper);border-color:#2a211826;color:var(--ink)}
+.nav a:hover{background:#fff;color:var(--ink)}
+.nav a.nav-cta{background:var(--fl-g);border-color:var(--fl-g);color:#fff}
+.nav a.nav-cta:hover{background:#003f3b;color:#fff}
+.btn-plan{background:var(--fl-g)!important;box-shadow:0 8px 22px #00534e40!important}
+.btn-plan:hover{background:#003f3b!important}
+.mnav a.mnav-cta,.mnav a:first-child{background:var(--fl-g)}
+.hero .kicker{color:var(--fl-g)}
+.rev-all{display:none}
+@media (max-width:860px){
+  .menu-btn{background:var(--fl-g);color:#fff}
+  /* opiniões: lista vertical, três de cada vez */
+  .rev-list{display:flex;flex-direction:column;overflow:visible;scroll-snap-type:none;gap:12px;margin:0;padding:4px 0 6px}
+  .rev-list>.rev{flex:none;width:auto;padding:16px}
+  .rev-list:not(.all)>.rev:nth-child(n+4){display:none}
+  .rev p{-webkit-line-clamp:6}
+  .rev-all:not([hidden]){display:flex;width:100%;margin:6px 0 4px}
+  /* as três formas de viajar: cartões deitados, uns por baixo dos outros */
+  .tour-grid{display:flex;flex-direction:column;overflow:visible;scroll-snap-type:none;gap:12px;margin:0;padding:0}
+  .tour-grid>.tour{flex:none;display:grid;grid-template-columns:104px 1fr;column-gap:14px;padding:0 14px 12px 0;align-items:start}
+  .tour .tour-img{grid-row:1/4;aspect-ratio:auto;height:100%;min-height:150px}
+  .tour h3,.tour p,.tour .link{margin-left:0;margin-right:0}
+  .tour h3{margin-top:12px;font-size:1.08rem}.tour p{font-size:.9rem;margin:.2em 0 .6em}
+  /* o que o Kan conhece: 2 × 2 */
+  .sec-grid{display:grid;grid-template-columns:1fr 1fr;overflow:visible;scroll-snap-type:none;gap:10px;margin:0;padding:0}
+  .sec-grid>.sec{aspect-ratio:3/4.3}
+  .sec figcaption{padding:34px 11px 11px}.sec figcaption h3{font-size:.98rem}.sec figcaption p{font-size:.8rem;line-height:1.35;margin:0}
+  /* galeria: desliza para o lado sem prender o scroll vertical */
+  .strip{scroll-snap-type:x proximity;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+  .hero-chips{scroll-snap-type:none;touch-action:pan-x pan-y}
+  .rtabs{touch-action:pan-x pan-y}
+}
+@media (max-width:860px){.van-photo{animation:none}.vpause{display:none}}
+/* v19 · correções dos dois designers (estrutura e estilo) */
+:root{--sh:96px;--ta:#00785a;--ribbon:linear-gradient(90deg,#00534e 0 9%,#ffbe29 9% 9.6%,#eb7400 9.6% 18.6%,#ffbe29 18.6% 19.2%,#8d153a 19.2% 100%)}
+@media (max-width:700px){:root{--sh:64px}}
+/* fita da bandeira só no topo da página; depois, uma linha discreta */
+.topbar{border-bottom:1px solid #2a21181f}
+.topbar::after{height:3px;bottom:-3px;transition:opacity .3s}
+body:not(.at-top) .topbar::after{opacity:0}
+/* sem molduras douradas; o rodapé continua o bloco verde do contacto */
+.reviews,.story,.contact{border-top:0;border-bottom:0}
+.foot{background:#003f3b;border-top:0;color:#f6efe4cc}
+/* bandeira em marca de água: de lado a lado, a aparecer só atrás da ilha, nunca atrás do texto */
+@media (min-width:861px){section.hero::before{inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background-position:right center;background-size:auto 120%;opacity:.16;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 42%,#000 72%);mask-image:linear-gradient(90deg,transparent 0,transparent 42%,#000 72%)}}
+@media (max-width:860px){section.hero::before{inset:0 0 auto 0;height:min(58svh,470px);aspect-ratio:auto;border-radius:0;background-size:cover;background-position:62% center;opacity:.14;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}}
+/* o tracinho tricolor fica só na abertura */
+.kicker::before{content:none}
+.hero .kicker::before{content:"";width:34px;height:6px}
+.contact .kicker,.story .note .kicker{color:inherit}
+/* contraste */
+.rcount{background:var(--fl-o);color:#2a2118}
+.brand-sub{font-size:.68rem;letter-spacing:.14em}
+.rev .src.ta{color:#00785a}
+/* botão "ver mais opiniões" legível; leão fora do caminho dos botões */
+.rev-all{background:transparent;border:2px solid #f6efe4;color:#f6efe4}
+.faq::before{content:none!important}
+.van{background:#fae6b4}
+@media (max-width:860px){
+  .reviews::before{top:14px;bottom:auto;right:-30px;width:170px}
+  .rev p{-webkit-line-clamp:4}
+  .tour .link{white-space:nowrap}
+  body.in-plan .kstrip{transform:translateY(100%)}
+  body.in-plan .wa-pill{transform:translateY(calc(100% + 40px))}
+  body.in-plan #sendPlan{bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+/* bandeira em marca de água no topo da página, de lado a lado e sem arestas: está no fundo do body, por baixo de véus cor de areia */
+section.hero::before{content:none!important}
+section.hero{overflow:visible}
+body{background:
+  linear-gradient(180deg,#f6efe400 0,#f6efe400 440px,#f6efe4 680px) top/100% 680px no-repeat,
+  linear-gradient(90deg,#f6efe4 0,#f6efe4 40%,#f6efe4d4 72%,#f6efe4d4 100%) top/100% 680px no-repeat,
+  url(../images/lk-flag.svg) right top/auto 680px no-repeat,#f6efe4}
+@media (max-width:860px){body{background:
+  linear-gradient(180deg,#f6efe400 0,#f6efe400 250px,#f6efe4 470px) top/100% 470px no-repeat,
+  linear-gradient(#f6efe4d0,#f6efe4d0) top/100% 470px no-repeat,
+  url(../images/lk-flag.svg) 88% top/auto 470px no-repeat,#f6efe4}}
