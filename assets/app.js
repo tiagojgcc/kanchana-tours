@@ -586,3 +586,10 @@ document.addEventListener('click', function (e) {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .5 }).observe(v);
 })();
+
+/* abre a pergunta da licença quando se toca na linha da abertura */
+(function () {
+  function open() { if (location.hash === '#faq-lic') { var d = document.getElementById('faq-lic'); if (d) d.open = true; } }
+  addEventListener('hashchange', open); open();
+  var a = document.querySelector('.ratings .lic a'); if (a) a.addEventListener('click', function () { var d = document.getElementById('faq-lic'); if (d) d.open = true; });
+})();

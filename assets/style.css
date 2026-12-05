@@ -1120,3 +1120,8 @@ html[lang=si] .allp .topbar .back{font-size:.82rem;padding:8px 12px}
 .lb-x{top:max(12px,env(safe-area-inset-top));right:12px}
 .lb-p{left:10px;top:50%;margin-top:-23px}
 .lb-n{right:10px;top:50%;margin-top:-23px}
+
+/* ---------- v24: licença ---------- */
+.ratings .lic a{display:inline-flex;align-items:center;gap:6px}
+.lic-ico{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--fl-g);color:#fff;font-size:.68rem;font-weight:700;line-height:1}
+.lic-img{display:block;width:min(260px,70%);height:auto;margin:4px 0 14px;border-radius:10px;box-shadow:0 6px 18px #2a211826}
