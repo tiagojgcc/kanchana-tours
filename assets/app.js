@@ -9,7 +9,7 @@
 
   /* ---------- Avaliações reais (texto original, inglês). Atualizar 3–4x por ano. ---------- */
   var REVIEWS = [
-    { n: 'Ben', s: 'ta', d: 'Jan 2026', t: 'Best driver in Sri Lanka',
+    { n: 'Ben', s: 'ta', d: 'Dec 2025', t: 'Best driver in Sri Lanka',
       p: 'Kanchana was an absolute star on our trip around Sri Lanka. Before coming we were unsure whether we wanted a driver for our trip. However, visiting as a family of four, seeing Sri Lanka with Kan as our driver was one of the best decisions we made. […] Your driving is first-class, knowledge of Sri Lanka outstanding, and sense of humour even better! We will definitely be recommending you to our friends coming to Sri Lanka, and look forward to coming to visit you and your family in the future!' },
     { n: 'Ellen V · The Netherlands', s: 'ta', d: 'Oct 2026', t: '',
       p: 'I travelled with my parents for 10 days with Kanchana, after they had travelled with him before and had been very enthusiastic about their experience. We had a wonderful trip! Kanchana was…' },
@@ -17,6 +17,14 @@
       p: 'We had an amazing experience during our Sri Lanka tour, and a big part of it was because of Mr. Kanchana. He was extremely polite, punctual, friendly, and made us feel safe and comfortable throughout the journey. He guided us well at every location, suggested great places to visit, and always had a positive attitude. The entire trip became smooth and stress-free because of him. Highly recommended for anyone planning a Sri Lanka trip!' },
     { n: 'Tony P · Chicago', s: 'ta', d: 'Mar 2026', t: 'Sri Lanka – A delightful experience!',
       p: 'We enjoyed a wonderful tour of Sri Lanka, thanks to our guide and driver Mr. Kanchana. He was extremely knowledgeable, courteous and very professional. He often went out of his way to make our travels more comfortable. We will be more than happy to recommend him any time.' },
+    { n: 'Purva T', s: 'ta', d: 'Jan 2026', t: 'Highly recommend travelling Sri Lanka with Kanchana',
+      p: 'It was a really good experience with Kanchana. I will recommend him to all my friends who plan to travel to Sri Lanka. Kanchana is very patient and professional. He will ensure you have a pleasant trip and are able to see what you plan for. His car is very well maintained. His driving is smooth. He is always before time.' },
+    { n: 'Giedruma', s: 'ta', d: 'Nov 2025', t: 'the best wishes',
+      p: 'He is an outstanding driver and guide, and a truly wonderful person. We traveled together for 4 days, and I only have the best memories and words to describe the experience. Extremely reliable and highly recommended!' },
+    { n: 'Arul s · Gurugram, India', s: 'ta', d: 'Jan 2026', t: 'Professional driver',
+      p: 'Kanchana is great person to be with for Sri Lanka tour, I was traveling with family and he right from start till end took care of us. Very professional with his timing and knowledge. He also good knowledge of places around Sri Lanka and also historic significance. I will highly recommend him for tours' },
+    { n: 'Axou G', s: 'ta', d: 'Feb 2026', t: '2 weeks in Sri Lanka',
+      p: 'We had a wonderful experience in Sri Lanka during 13 days. We visited Anurhadapura, Sigiriya, Kandy, Ella, Tangalle and Mirissa. Kanchana helped us all the way with the visits and he made the tour really great! All the recomandations. Thank you for your kindness!' },
     { n: 'Justyna S.', s: 'g', d: '2018', t: '',
       p: 'Khan is a very safe driver and has made our holiday more amazing than we could have imagined. He was very safe on the road and made us feel comfortable, he\'s also very knowledgeable and knows the history of Sri Lanka very well…' },
     { n: 'Joyce V.', s: 'g', d: '2018', t: '',
