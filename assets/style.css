@@ -1093,3 +1093,6 @@ html:not([lang=si]) .vnote b{font:600 1.65rem/1.05 var(--hand);color:var(--fl-m)
   .sec figcaption p{font-size:.84rem}
 }
 @media (max-width:860px){.rev-list:not(.all)>.rev:nth-child(n+3){display:none}.gallery{padding:44px 0 24px}}
+
+.strip video{height:300px;width:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;scroll-snap-align:center;flex:none;background:#2a2118}
+@media (max-width:600px){.strip video{height:230px}}

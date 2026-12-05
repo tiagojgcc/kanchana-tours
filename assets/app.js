@@ -578,3 +578,10 @@ document.addEventListener('click', function (e) {
   var b = document.getElementById('stMore');
   if (b) b.addEventListener('click', function () { var n = b.closest('.note') || b.parentNode; n.classList.add('open'); });
 })();
+
+/* clip do Kan a conduzir: só toca quando está à vista */
+(function () {
+  var v = document.querySelector('.gvid'); if (!v || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .5 }).observe(v);
+})();
