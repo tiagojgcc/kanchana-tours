@@ -1074,3 +1074,22 @@ html:not([lang=si]) .vnote b{font:600 1.65rem/1.05 var(--hand);color:var(--fl-m)
 @media (max-width:860px){.isle-lab{font-size:1.4rem;right:96%;bottom:5%}.isle-lion{left:72%;width:66%}}
 .isle-lab::after{content:none}
 .hero-isle figcaption{display:none}
+
+/* v22 · página mais curta no telemóvel, opiniões contadas na abertura, despedida */
+.st-more{display:none}
+.guide h3 .chev{display:none}
+.foot .bye{font:600 2.3rem/1 var(--hand);color:var(--fl-y);margin:0 0 14px;rotate:-3deg}
+@media (max-width:860px){
+  .hero-text .ratings{flex-direction:column;gap:0}
+  .hero-text .ratings .rc{display:inline}
+  .guide.shut>:not(h3){display:none}
+  .guide h3{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;margin:0;padding:14px 16px;background:var(--paper);border:1px solid #2a211822;border-radius:10px;font-size:1.05rem}
+  .guide:not(.shut) h3{margin-bottom:12px}
+  .guide h3 .chev{display:block;flex:none;width:10px;height:10px;border-right:2px solid var(--tea);border-bottom:2px solid var(--tea);rotate:45deg;translate:0 -3px;transition:rotate .2s}
+  .guide:not(.shut) h3 .chev{rotate:225deg;translate:0 3px}
+  .note:not(.open) p[data-i18n="story.p2"],.note:not(.open) p[data-i18n="story.p3"]{display:none}
+  .note:not(.open) .st-more{display:inline-block;background:none;border:0;padding:6px 0;font:600 .9rem var(--sans);color:var(--cinnamon);text-decoration:underline;text-underline-offset:3px}
+  .sec img{aspect-ratio:1}
+  .sec figcaption p{font-size:.84rem}
+}
+@media (max-width:860px){.rev-list:not(.all)>.rev:nth-child(n+3){display:none}.gallery{padding:44px 0 24px}}

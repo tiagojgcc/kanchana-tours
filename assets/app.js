@@ -540,3 +540,21 @@ document.addEventListener('click', function (e) {
   }
   setTimeout(function () { [].forEach.call(imgs, function (im) { if (im.dataset.src) im.src = im.dataset.src; }); setTimeout(next, 3000); }, 2500);
 })();
+
+/* telemóvel: guia dos lugares fechado, história resumida */
+(function () {
+  var g = document.getElementById('guide'), h = g && g.querySelector('h3'), mq = matchMedia('(max-width:860px)');
+  if (h) {
+    var c = document.createElement('i'); c.className = 'chev'; c.setAttribute('aria-hidden', 'true');
+    function chev() { if (!h.contains(c)) h.appendChild(c); }
+    function set(shut) { g.classList.toggle('shut', shut); if (mq.matches) { h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', String(!shut)); } else { h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); } chev(); }
+    set(mq.matches);
+    function tog() { if (mq.matches) set(!g.classList.contains('shut')); }
+    h.addEventListener('click', tog);
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+    mq.addEventListener('change', function () { set(mq.matches); });
+    document.addEventListener('kt-lang', chev);
+  }
+  var b = document.getElementById('stMore');
+  if (b) b.addEventListener('click', function () { var n = b.closest('.note') || b.parentNode; n.classList.add('open'); });
+})();
