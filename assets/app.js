@@ -547,7 +547,7 @@ document.addEventListener('click', function (e) {
 (function () {
   var st = document.querySelector('.isle-stage'); if (!st) return;
   var imgs = st.querySelectorAll('.isle-clip img'), lab = st.querySelector('.isle-lab'), pin = st.querySelector('.isle-pin');
-  var S = [['Sigiriya', 49, 48, 6500], ['Ella', 62, 76, 3800], ['Udawalawe', 55, 86, 3800]], i = 0;
+  var S = [['Ella', 62, 76, 6000], ['Sigiriya', 49, 48, 3400], ['Dambulla', 44.5, 50.4, 3400], ['Polonnaruwa', 60, 48.4, 3400], ['Kandy', 44, 65, 3400], ['Nuwara Eliya', 50.5, 73.7, 3400], ['Udawalawe', 55, 86, 3400]], i = 0;
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || imgs.length < 2) return;
   function next() {
     var n = (i + 1) % imgs.length;

@@ -21,8 +21,8 @@ en: {
   "tours.d.t":"Day trips","tours.d.p":"Sigiriya and Dambulla, Kandy, Galle, a safari (Yala, Udawalawe or Minneriya) or Colombo. He picks you up at your hotel and brings you back.","tours.d.cta":"Ask about a day trip",
   "tours.a.t":"Airport pick-up & drop-off","tours.a.p":"Kan lives a few minutes from Colombo airport. He'll wait for you at arrivals with a sign with your name, at any hour.","tours.a.cta":"Book a transfer",
   "van.kicker":"The van","van.title":"A van just for you",
-  "van.p":"A clean Toyota HiAce with plenty of room. It makes the long drives a lot easier.",
-  "van.s1":"Always cool","van.s2":"Your music","van.s3":"Room for luggage","van.s4":"Up to 6 people","van.l1":"Air-con all day, even in the midday heat of the plains.","van.l2":"Plug in your phone and pick the music.","van.l3":"Big suitcases and backpacks fit in the back.","van.l4":"The van seats six. If you are fewer or more, Kan arranges a car or a bus and comes along as your guide.","van.pause":"Pause the animation",
+  "van.p":"A clean Toyota HiAce with plenty of room. Kan always drops you as close as he can, goes to park afterwards and works around whatever times suit you.",
+  "van.s1":"Always cool","van.s2":"Music and charging","van.s3":"Room for luggage","van.s4":"Up to 6 people","van.l1":"Air-con all day, even in the midday heat of the plains.","van.l2":"Plug in your phone: it charges on the way and you pick the music.","van.l3":"Big suitcases and backpacks fit in the back.","van.l4":"The van seats six. If you are fewer or more, Kan arranges a car or a bus and comes along as your guide.","van.pause":"Pause the animation",
   "sec.kicker":"Not in the guidebook","sec.title":"What Kan knows","sec.sub":"Things that aren't on the map. He'll show you on the way.",
   "sec.1t":"Ceylon spices","sec.1p":"Where to buy good cinnamon, cardamom and curry powder at a fair price.",
   "sec.2t":"Viewpoints","sec.2p":"Rocks to watch the sunrise from, tea-hill lookouts and quiet spots away from the crowds.",
@@ -50,7 +50,7 @@ en: {
   "contact.base":"Lives in Raddolugama, near Colombo airport (Katunayake)",
   "foot.made":"Made by a traveller who became Kan's friend.",
   "foot.credits":"Photos © Kanchana Tours and guests · Map: Natural Earth (public domain) · Lion: flag-icons (MIT)",
-  "alt.hero":"Kan in front of Sigiriya rock","alt.family":"Kan's family with guests at home in Kandy","alt.lunch":"A home-cooked rice and curry lunch","alt.kitchen":"Kan's family preparing fresh fruit","alt.ninearch":"Train crossing the Nine Arches Bridge in Ella","alt.elephant":"Wild elephant on a safari road","alt.airport":"Kan welcoming a group at Colombo airport","alt.van":"Kan's white Toyota HiAce van","alt.cinnamon":"Ceylon cinnamon sticks","alt.pidurangala":"Kan at the Pidurangala viewpoint facing Sigiriya","alt.train":"The hill-country train on a bridge","alt.fruit":"Fruit stall with pineapples and bananas","alt.ella":"Kan with guests on a viewpoint near Ella"
+  "alt.hero":"Kan at the Nine Arches Bridge in Ella","alt.family":"Kan's family with guests at home in Kandy","alt.lunch":"A home-cooked rice and curry lunch","alt.kitchen":"Kan's family preparing fresh fruit","alt.ninearch":"Train crossing the Nine Arches Bridge in Ella","alt.elephant":"Wild elephant on a safari road","alt.airport":"Kan welcoming a group at Colombo airport","alt.van":"Kan's white Toyota HiAce van","alt.cinnamon":"Ceylon cinnamon sticks","alt.pidurangala":"Kan at the Pidurangala viewpoint facing Sigiriya","alt.train":"The hill-country train on a bridge","alt.fruit":"Fruit stall with pineapples and bananas","alt.ella":"Kan with guests on a viewpoint near Ella"
 },
 
 pt: {
@@ -72,8 +72,8 @@ pt: {
   "tours.d.t":"Passeios de um dia","tours.d.p":"Sigiriya e Dambulla, Kandy, Galle, um safari (Yala, Udawalawe ou Minneriya) ou Colombo. Vai buscar-te ao hotel e leva-te de volta.","tours.d.cta":"Perguntar por um passeio",
   "tours.a.t":"Transfers do aeroporto","tours.a.p":"O Kan mora a poucos minutos do aeroporto de Colombo. Espera-te nas chegadas com uma placa com o teu nome, a qualquer hora.","tours.a.cta":"Marcar um transfer",
   "van.kicker":"A carrinha","van.title":"Uma carrinha só para vocês",
-  "van.p":"Uma Toyota HiAce limpa e com espaço. Faz muita diferença nas viagens longas.",
-  "van.s1":"Sempre fresca","van.s2":"A tua música","van.s3":"Espaço para malas","van.s4":"Até 6 pessoas","van.l1":"Ar condicionado ligado o dia todo, mesmo ao meio‑dia.","van.l2":"Ligas o telemóvel e escolhes a música.","van.l3":"Malas grandes e mochilas cabem atrás.","van.l4":"A carrinha leva seis. Se forem menos ou mais, o Kan arranja um carro ou um autocarro e vai como guia.","van.pause":"Parar a animação",
+  "van.p":"Uma Toyota HiAce limpa e com espaço. O Kan deixa-vos sempre o mais perto possível, vai estacionar depois e adapta-se a qualquer horário.",
+  "van.s1":"Sempre fresca","van.s2":"Música e carregador","van.s3":"Espaço para malas","van.s4":"Até 6 pessoas","van.l1":"Ar condicionado ligado o dia todo, mesmo ao meio‑dia.","van.l2":"Ligas o telemóvel: carrega pelo caminho e escolhes a música.","van.l3":"Malas grandes e mochilas cabem atrás.","van.l4":"A carrinha leva seis. Se forem menos ou mais, o Kan arranja um carro ou um autocarro e vai como guia.","van.pause":"Parar a animação",
   "sec.kicker":"Fora dos guias","sec.title":"O que o Kan conhece","sec.sub":"Coisas que não vêm nos mapas. Ele mostra-te pelo caminho.",
   "sec.1t":"Especiarias do Ceilão","sec.1p":"Onde comprar boa canela, cardamomo e caril em pó, sem preços de turista.",
   "sec.2t":"Miradouros","sec.2p":"Rochas para ver o nascer do sol, vistas sobre o chá e sítios sem multidões.",
@@ -101,7 +101,7 @@ pt: {
   "contact.base":"Mora em Raddolugama, perto do aeroporto de Colombo (Katunayake)",
   "foot.made":"Feito por um viajante que ficou amigo do Kan.",
   "foot.credits":"Fotos © Kanchana Tours e viajantes · Mapa: Natural Earth (domínio público) · Leão: flag-icons (MIT)",
-  "alt.hero":"O Kan em frente à rocha de Sigiriya","alt.family":"A família do Kan com viajantes em casa, em Kandy","alt.lunch":"Almoço caseiro de arroz e caril","alt.kitchen":"A família do Kan a preparar fruta fresca","alt.ninearch":"Comboio a passar na ponte dos Nove Arcos, em Ella","alt.elephant":"Elefante selvagem num safari","alt.airport":"O Kan a receber um grupo no aeroporto de Colombo","alt.van":"A carrinha Toyota HiAce branca do Kan","alt.cinnamon":"Paus de canela do Ceilão","alt.pidurangala":"O Kan no miradouro de Pidurangala, em frente a Sigiriya","alt.train":"O comboio das montanhas numa ponte","alt.fruit":"Banca de fruta com ananases e bananas","alt.ella":"O Kan com viajantes num miradouro perto de Ella"
+  "alt.hero":"O Kan junto à ponte dos Nove Arcos, em Ella","alt.family":"A família do Kan com viajantes em casa, em Kandy","alt.lunch":"Almoço caseiro de arroz e caril","alt.kitchen":"A família do Kan a preparar fruta fresca","alt.ninearch":"Comboio a passar na ponte dos Nove Arcos, em Ella","alt.elephant":"Elefante selvagem num safari","alt.airport":"O Kan a receber um grupo no aeroporto de Colombo","alt.van":"A carrinha Toyota HiAce branca do Kan","alt.cinnamon":"Paus de canela do Ceilão","alt.pidurangala":"O Kan no miradouro de Pidurangala, em frente a Sigiriya","alt.train":"O comboio das montanhas numa ponte","alt.fruit":"Banca de fruta com ananases e bananas","alt.ella":"O Kan com viajantes num miradouro perto de Ella"
 },
 
 es: {
@@ -123,8 +123,8 @@ es: {
   "tours.d.t":"Excursiones de un día","tours.d.p":"Sigiriya y Dambulla, Kandy, Galle, un safari en Yala, Udawalawe o Minneriya, o la ciudad de Colombo, ida y vuelta desde tu hotel.","tours.d.cta":"Preguntar por una excursión",
   "tours.a.t":"Traslados al aeropuerto","tours.a.p":"Kan vive a pocos minutos del aeropuerto de Colombo (BIA). Te espera en llegadas con tu nombre, de día o de noche.","tours.a.cta":"Reservar traslado",
   "van.kicker":"La furgoneta","van.title":"Una furgoneta solo para vosotros",
-  "van.p":"Una Toyota HiAce limpia y con espacio. Se nota mucho en los trayectos largos.",
-  "van.s1":"Siempre fresca","van.s2":"Tu música","van.s3":"Espacio para maletas","van.s4":"Hasta 6 personas","van.l1":"Aire acondicionado todo el día, incluso con el calor del mediodía.","van.l2":"Conecta tu móvil y elige la banda sonora del viaje.","van.l3":"Las maletas grandes y las mochilas caben detrás.","van.l4":"La furgoneta lleva seis. Si sois menos o más, Kan consigue un coche o un autobús y va de guía.","van.pause":"Pausar la animación",
+  "van.p":"Una Toyota HiAce limpia y con espacio. Kan os deja siempre lo más cerca posible, va a aparcar después y se adapta a cualquier horario.",
+  "van.s1":"Siempre fresca","van.s2":"Música y cargador","van.s3":"Espacio para maletas","van.s4":"Hasta 6 personas","van.l1":"Aire acondicionado todo el día, incluso con el calor del mediodía.","van.l2":"Conecta tu móvil: se carga por el camino y eliges la música.","van.l3":"Las maletas grandes y las mochilas caben detrás.","van.l4":"La furgoneta lleva seis. Si sois menos o más, Kan consigue un coche o un autobús y va de guía.","van.pause":"Pausar la animación",
   "sec.kicker":"Fuera de las guías","sec.title":"Lo que Kan conoce","sec.sub":"Cosas que no salen en el mapa. Te las enseña por el camino.",
   "sec.1t":"Especias de Ceilán auténticas","sec.1p":"Dónde comprar canela, cardamomo y curry de verdad: buena calidad y precio justo.",
   "sec.2t":"Miradores","sec.2p":"Rocas para ver el amanecer, vistas sobre el té y rincones lejos de las multitudes.",
@@ -152,7 +152,7 @@ es: {
   "contact.base":"Vive en Raddolugama, cerca del aeropuerto de Colombo (Katunayake)",
   "foot.made":"Hecho por un viajero que se hizo amigo de Kan.",
   "foot.credits":"Fotos © Kanchana Tours y viajeros · Mapa: Natural Earth (dominio público) · León: flag-icons (MIT)",
-  "alt.hero":"Kan delante de la roca de Sigiriya","alt.family":"La familia de Kan con viajeros en su casa de Kandy","alt.lunch":"Comida casera de arroz con curry","alt.kitchen":"La familia de Kan preparando fruta fresca","alt.ninearch":"Tren cruzando el puente de los Nueve Arcos en Ella","alt.elephant":"Elefante salvaje en un safari","alt.airport":"Kan recibiendo a un grupo en el aeropuerto de Colombo","alt.van":"La furgoneta Toyota HiAce blanca de Kan","alt.cinnamon":"Ramas de canela de Ceilán","alt.pidurangala":"Kan en el mirador de Pidurangala frente a Sigiriya","alt.train":"El tren de las montañas sobre un puente","alt.fruit":"Puesto de fruta con piñas y plátanos","alt.ella":"Kan con viajeros en un mirador cerca de Ella"
+  "alt.hero":"Kan junto al puente de los Nueve Arcos en Ella","alt.family":"La familia de Kan con viajeros en su casa de Kandy","alt.lunch":"Comida casera de arroz con curry","alt.kitchen":"La familia de Kan preparando fruta fresca","alt.ninearch":"Tren cruzando el puente de los Nueve Arcos en Ella","alt.elephant":"Elefante salvaje en un safari","alt.airport":"Kan recibiendo a un grupo en el aeropuerto de Colombo","alt.van":"La furgoneta Toyota HiAce blanca de Kan","alt.cinnamon":"Ramas de canela de Ceilán","alt.pidurangala":"Kan en el mirador de Pidurangala frente a Sigiriya","alt.train":"El tren de las montañas sobre un puente","alt.fruit":"Puesto de fruta con piñas y plátanos","alt.ella":"Kan con viajeros en un mirador cerca de Ella"
 },
 
 fr: {
@@ -174,8 +174,8 @@ fr: {
   "tours.d.t":"Excursions à la journée","tours.d.p":"Sigiriya et Dambulla, Kandy, Galle, un safari à Yala, Udawalawe ou Minneriya, ou la ville de Colombo, au départ de votre hôtel, aller-retour.","tours.d.cta":"Demander une excursion",
   "tours.a.t":"Transferts aéroport","tours.a.p":"Kan habite à quelques minutes de l'aéroport de Colombo (BIA). Il vous attend aux arrivées avec votre nom, de jour comme de nuit.","tours.a.cta":"Réserver un transfert",
   "van.kicker":"Le minibus","van.title":"Un minibus rien que pour vous",
-  "van.p":"Un Toyota HiAce propre et spacieux. Ça change tout sur les longs trajets.",
-  "van.s1":"Toujours au frais","van.s2":"Votre musique","van.s3":"Place pour les bagages","van.s4":"Jusqu'à 6 personnes","van.l1":"Climatisation toute la journée, même sous la chaleur de midi.","van.l2":"Branchez votre téléphone et choisissez la bande-son.","van.l3":"Les grandes valises et les sacs à dos tiennent à l'arrière.","van.l4":"Le van accueille six personnes. Si vous êtes moins ou plus nombreux, Kan trouve une voiture ou un bus et vous accompagne comme guide.","van.pause":"Mettre l'animation en pause",
+  "van.p":"Un Toyota HiAce propre et spacieux. Kan vous dépose toujours au plus près, va se garer ensuite et s'adapte à tous vos horaires.",
+  "van.s1":"Toujours au frais","van.s2":"Musique et recharge","van.s3":"Place pour les bagages","van.s4":"Jusqu'à 6 personnes","van.l1":"Climatisation toute la journée, même sous la chaleur de midi.","van.l2":"Branchez votre téléphone : il se recharge en route et vous choisissez la musique.","van.l3":"Les grandes valises et les sacs à dos tiennent à l'arrière.","van.l4":"Le van accueille six personnes. Si vous êtes moins ou plus nombreux, Kan trouve une voiture ou un bus et vous accompagne comme guide.","van.pause":"Mettre l'animation en pause",
   "sec.kicker":"Hors des guides","sec.title":"Ce que Kan connaît","sec.sub":"Ce qu'on ne trouve pas sur une carte. Il vous le montre en chemin.",
   "sec.1t":"Vraies épices de Ceylan","sec.1p":"Où acheter la vraie cannelle, la cardamome et le curry : bonne qualité, prix honnête.",
   "sec.2t":"Points de vue","sec.2p":"Rochers au lever du soleil, panoramas sur le thé et coins tranquilles loin de la foule.",
@@ -203,7 +203,7 @@ fr: {
   "contact.base":"Basé à Raddolugama, près de l'aéroport de Colombo (Katunayake)",
   "foot.made":"Fait par un voyageur devenu ami de Kan.",
   "foot.credits":"Photos © Kanchana Tours et voyageurs · Carte : Natural Earth (domaine public) · Lion : flag-icons (MIT)",
-  "alt.hero":"Kan devant le rocher de Sigiriya","alt.family":"La famille de Kan avec des voyageurs chez elle, à Kandy","alt.lunch":"Un déjeuner maison de riz et curry","alt.kitchen":"La famille de Kan préparant des fruits frais","alt.ninearch":"Train sur le pont des Neuf Arches à Ella","alt.elephant":"Éléphant sauvage lors d'un safari","alt.airport":"Kan accueillant un groupe à l'aéroport de Colombo","alt.van":"Le minibus Toyota HiAce blanc de Kan","alt.cinnamon":"Bâtons de cannelle de Ceylan","alt.pidurangala":"Kan au point de vue de Pidurangala face à Sigiriya","alt.train":"Le train des montagnes sur un pont","alt.fruit":"Étal de fruits avec ananas et bananes","alt.ella":"Kan avec des voyageurs sur un point de vue près d'Ella"
+  "alt.hero":"Kan près du pont des Neuf Arches à Ella","alt.family":"La famille de Kan avec des voyageurs chez elle, à Kandy","alt.lunch":"Un déjeuner maison de riz et curry","alt.kitchen":"La famille de Kan préparant des fruits frais","alt.ninearch":"Train sur le pont des Neuf Arches à Ella","alt.elephant":"Éléphant sauvage lors d'un safari","alt.airport":"Kan accueillant un groupe à l'aéroport de Colombo","alt.van":"Le minibus Toyota HiAce blanc de Kan","alt.cinnamon":"Bâtons de cannelle de Ceylan","alt.pidurangala":"Kan au point de vue de Pidurangala face à Sigiriya","alt.train":"Le train des montagnes sur un pont","alt.fruit":"Étal de fruits avec ananas et bananes","alt.ella":"Kan avec des voyageurs sur un point de vue près d'Ella"
 },
 
 /* සිංහල — කරුණාකර ප්‍රකාශයට පත් කිරීමට පෙර ස්වදේශීය කථිකයෙකු ලවා සමාලෝචනය කරන්න */
@@ -226,8 +226,8 @@ si: {
   "tours.d.t":"එක් දින චාරිකා","tours.d.p":"සීගිරිය සහ දඹුල්ල, මහනුවර, ගාල්ල, යාල, උඩවලව හෝ මින්නේරිය සෆාරි, හෝ කොළඹ නගරය, ඔබේ හෝටලයේ සිට ආපසු.","tours.d.cta":"එක් දින චාරිකාවක් ගැන අහන්න",
   "tours.a.t":"ගුවන්තොටුපළ ප්‍රවාහනය","tours.a.p":"කාන් ජීවත් වන්නේ කොළඹ ගුවන්තොටුපළට (BIA) මිනිත්තු කිහිපයක් දුරින්. දිවා රෑ ඕනෑම වේලාවක ඔබේ නම සමඟ පැමිණීමේ දොරටුවේ රැඳී සිටී.","tours.a.cta":"ප්‍රවාහනයක් වෙන් කරන්න",
   "van.kicker":"වෑන් රථය","van.title":"සුවපහසු, සිසිල් සහ <em>ඔබටම</em>",
-  "van.p":"දිගු ගමන් කෙටි බවක් දැනෙන ලෙස පිරිසිදු, ඉඩකඩ සහිත ටොයෝටා හයිඒස් රථයක්.",
-  "van.s1":"සැමවිටම සිසිල්","van.s2":"ඔබේ සංගීතය","van.s3":"ගමන් මලු සඳහා ඉඩ","van.s4":"පුද්ගලයින් 6 දක්වා","van.l1":"වායුසමීකරණය සැමවිටම ක්‍රියාත්මකයි","van.l2":"ඔබේ දුරකථනය සම්බන්ධ කර ඔබේම සංගීතයට සවන් දෙන්න","van.l3":"විශාල ගමන් මලු සහ බෑග් සඳහා ඉඩ","van.l4":"වෑන් රථයේ හය දෙනෙකුට යා හැක. ඊට අඩු හෝ වැඩි නම්, කාන් කාරයක් හෝ බස් රථයක් සූදානම් කර මඟපෙන්වන්නා ලෙස එයි.","van.pause":"සජීවිකරණය නවත්වන්න",
+  "van.p":"පිරිසිදු, ඉඩකඩ සහිත ටොයෝටා හයිඒස් රථයක්. කාන් ඔබව හැකි තරම් ළඟින්ම බස්සවා, පසුව වාහනය නවත්වයි. ඕනෑම වේලාවකට ඔහු ගැලපෙයි.",
+  "van.s1":"සැමවිටම සිසිල්","van.s2":"සංගීතය සහ චාජ් කිරීම","van.s3":"ගමන් මලු සඳහා ඉඩ","van.s4":"පුද්ගලයින් 6 දක්වා","van.l1":"වායුසමීකරණය සැමවිටම ක්‍රියාත්මකයි","van.l2":"ඔබේ දුරකථනය සම්බන්ධ කරන්න: ගමනේදී චාජ් වන අතර ඔබ කැමති සංගීතය තෝරන්න.","van.l3":"විශාල ගමන් මලු සහ බෑග් සඳහා ඉඩ","van.l4":"වෑන් රථයේ හය දෙනෙකුට යා හැක. ඊට අඩු හෝ වැඩි නම්, කාන් කාරයක් හෝ බස් රථයක් සූදානම් කර මඟපෙන්වන්නා ලෙස එයි.","van.pause":"සජීවිකරණය නවත්වන්න",
   "sec.kicker":"මාර්ගෝපදේශ පොත්වලින් පිටත","sec.title":"කාන්ගේ දේශීය රහස්","sec.sub":"සිතියමක නැති දේවල්. ඔහු ඒවා ගමනේදී පෙන්වයි.",
   "sec.1t":"නියම ලංකා කුළුබඩු","sec.1p":"නියම කුරුඳු, එනසාල් සහ තුනපහ මිලදී ගන්නා තැන්, හොඳ ගුණාත්මකභාවය, සාධාරණ මිල.",
   "sec.2t":"දසුන් ස්ථාන","sec.2p":"හිරු උදාව බලන ගල්, තේ කඳු දසුන් සහ සෙනඟෙන් ඈත නිස්කලංක තැන්.",
@@ -255,6 +255,6 @@ si: {
   "contact.base":"කොළඹ ගුවන්තොටුපළ (කටුනායක) අසල රද්දොළුගම පදිංචි",
   "foot.made":"මිතුරෙකු වූ සංචාරකයෙකු විසින් කෘතඥතාවයෙන් සාදන ලදී.",
   "foot.credits":"ඡායාරූප © Kanchana Tours සහ අමුත්තන් · සිතියම: Natural Earth · සිංහ ලාංඡනය: flag-icons (MIT)",
-  "alt.hero":"සීගිරිය පර්වතය ඉදිරිපිට කාන්","alt.family":"මහනුවර නිවසේදී අමුත්තන් සමඟ කාන්ගේ පවුල","alt.lunch":"නිවසේ පිසූ බත් සහ කරි","alt.kitchen":"නැවුම් පලතුරු සූදානම් කරන කාන්ගේ පවුල","alt.ninearch":"ඇල්ලේ ආරුක්කු නවයේ පාලම හරහා දුම්රිය","alt.elephant":"සෆාරියකදී වන අලියෙක්","alt.airport":"කොළඹ ගුවන්තොටුපළේදී කණ්ඩායමක් පිළිගන්නා කාන්","alt.van":"කාන්ගේ සුදු ටොයෝටා හයිඒස් වෑන් රථය","alt.cinnamon":"ලංකා කුරුඳු පොතු","alt.pidurangala":"සීගිරිය දෙස බලා පිදුරංගලේ කාන්","alt.train":"පාලමක් මත කඳුකර දුම්රිය","alt.fruit":"අන්නාසි සහ කෙසෙල් සහිත පලතුරු කඩය","alt.ella":"ඇල්ල අසල දසුන් ස්ථානයක අමුත්තන් සමඟ කාන්"
+  "alt.hero":"ඇල්ලේ ආරුක්කු නවයේ පාලම අසල කාන්","alt.family":"මහනුවර නිවසේදී අමුත්තන් සමඟ කාන්ගේ පවුල","alt.lunch":"නිවසේ පිසූ බත් සහ කරි","alt.kitchen":"නැවුම් පලතුරු සූදානම් කරන කාන්ගේ පවුල","alt.ninearch":"ඇල්ලේ ආරුක්කු නවයේ පාලම හරහා දුම්රිය","alt.elephant":"සෆාරියකදී වන අලියෙක්","alt.airport":"කොළඹ ගුවන්තොටුපළේදී කණ්ඩායමක් පිළිගන්නා කාන්","alt.van":"කාන්ගේ සුදු ටොයෝටා හයිඒස් වෑන් රථය","alt.cinnamon":"ලංකා කුරුඳු පොතු","alt.pidurangala":"සීගිරිය දෙස බලා පිදුරංගලේ කාන්","alt.train":"පාලමක් මත කඳුකර දුම්රිය","alt.fruit":"අන්නාසි සහ කෙසෙල් සහිත පලතුරු කඩය","alt.ella":"ඇල්ල අසල දසුන් ස්ථානයක අමුත්තන් සමඟ කාන්"
 }
 };

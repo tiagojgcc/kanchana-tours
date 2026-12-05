@@ -1052,7 +1052,7 @@ html:not([lang=si]) .vnote b{font:600 1.65rem/1.05 var(--hand);color:var(--fl-m)
 .isle-lab{position:absolute;right:97%;bottom:6%;font:600 1.7rem/1 var(--hand);color:var(--fl-m);white-space:nowrap;rotate:-7deg;transition:opacity .35s,translate .35s}
 .isle-lab::after{content:"";position:absolute;left:100%;top:35%;width:20px;height:14px;margin-left:4px;border-top:1.6px solid currentColor;border-radius:50% 50% 0 0/100% 100% 0 0;rotate:14deg;opacity:.7}
 .isle-lab.sw{opacity:0;translate:-6px 4px}
-.isle-pin{position:absolute;left:49%;top:48%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--fl-m);box-shadow:0 0 0 2.5px #fffaf2,0 2px 6px #0006;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1)}
+.isle-pin{position:absolute;left:62%;top:76%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--fl-m);box-shadow:0 0 0 2.5px #fffaf2,0 2px 6px #0006;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1)}
 .isle-pin::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #fffaf2;animation:pinp 2.4s ease-out infinite}
 @keyframes pinp{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:no-preference){
