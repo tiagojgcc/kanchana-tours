@@ -92,7 +92,7 @@
     mix: [['negombo', 1], ['sigiriya', 2], ['dambulla', 0], ['kandy', 2], ['galle', 1], ['mirissa', 3]],
     hist: [['negombo', 1], ['anuradhapura', 2], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2]],
     surf: [['bentota', 1], ['galle', 1], ['mirissa', 2], ['hiriketiya', 3], ['ella', 2]],
-    surfe: [['negombo', 1], ['kandy', 1], ['ella', 2], ['arugam', 5]],
+    surfe: [['negombo', 1], ['trincomalee', 3], ['arugam', 4], ['ella', 1]],
     wild: [['negombo', 1], ['sigiriya', 2], ['kandy', 1], ['nuwaraeliya', 1], ['ella', 1], ['udawalawe', 1], ['yala', 2]],
     tiago: [['negombo', 1], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2], ['nuwaraeliya', 0], ['ella', 2],
             ['yala', 1], ['hiriketiya', 2], ['mirissa', 2], ['galle', 0], ['colombo', 1]]
