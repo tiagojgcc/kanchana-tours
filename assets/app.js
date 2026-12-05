@@ -522,3 +522,21 @@ document.addEventListener('click', function (e) {
   function f() { if (g.scrollWidth > g.clientWidth + 2) g.tabIndex = 0; else g.removeAttribute('tabindex'); }
   addEventListener('load', f); addEventListener('resize', f);
 })();
+
+/* abertura: a ilha vai mostrando o país */
+(function () {
+  var st = document.querySelector('.isle-stage'); if (!st) return;
+  var imgs = st.querySelectorAll('.isle-clip img'), lab = st.querySelector('.isle-lab'), pin = st.querySelector('.isle-pin');
+  var S = [['Sigiriya', 49, 48, 6500], ['Ella', 62, 76, 3800], ['Udawalawe', 55, 86, 3800]], i = 0;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || imgs.length < 2) return;
+  function next() {
+    var n = (i + 1) % imgs.length;
+    if (!document.hidden && scrollY < innerHeight * .8 && imgs[n].complete && imgs[n].naturalWidth) {
+      imgs[i].classList.remove('on'); imgs[n].classList.add('on'); i = n;
+      lab.classList.add('sw'); pin.style.left = S[i][1] + '%'; pin.style.top = S[i][2] + '%';
+      setTimeout(function () { lab.textContent = S[i][0]; lab.classList.remove('sw'); }, 380);
+    }
+    setTimeout(next, S[i][3]);
+  }
+  setTimeout(function () { [].forEach.call(imgs, function (im) { if (im.dataset.src) im.src = im.dataset.src; }); setTimeout(next, 3000); }, 2500);
+})();
