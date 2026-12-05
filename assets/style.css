@@ -615,7 +615,7 @@ html,body{overflow-x:clip}
 @media (max-width:480px){
   .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .presets .chip{white-space:normal;padding:10px 8px;line-height:1.25}
-  .presets .chip:last-child{grid-column:1/-1}
+  .presets .chip:last-child{grid-column:auto}
 }
 @media (max-width:430px){.isle-img{height:min(34svh,290px)}}
 .chip small{font:inherit;font-weight:500}
