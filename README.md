@@ -1,6 +1,6 @@
 # Kanchana Tours
 
-Site de uma página do Kan (Kanchana Nawarathna), motorista e guia privado no Sri Lanka.
+Site de uma página do Kan (Kanchana Nawarathna), motorista privado no Sri Lanka.
 
 **Link (depois de publicar):** https://tiagojgcc.github.io/kanchana-tours/
 Também abre noutra língua com `?lang=pt`, `?lang=es`, `?lang=fr` ou `?lang=si`.

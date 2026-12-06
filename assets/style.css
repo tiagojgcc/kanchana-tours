@@ -1,6 +1,4 @@
 /* Kanchana Tours — paleta: areia, chá, canela, açafrão */
-@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Playfair";src:url(fonts/playfair-display-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 
 :root{
   --sand:#f6efe4; --sand-2:#efe4d2; --paper:#fffaf2;
@@ -1139,3 +1137,16 @@ html[lang=si] .allp .topbar .back{font-size:.82rem;padding:8px 12px}
 .hero .cta-row .btn-wa-o:hover{background:#003f3b;color:#fff}
 .hero .cta-row .btn-plan{background:transparent!important;color:var(--fl-g,#00534e);border:2px solid var(--fl-g,#00534e);box-shadow:none!important}
 .hero .cta-row .btn-plan:hover{background:var(--fl-g,#00534e)!important;color:#fff}
+.lb-c{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;text-align:center;color:#fffaf2;font:600 .9rem var(--sans);text-shadow:0 1px 3px #000}
+.allp .wa-pill{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+/* v25: pausa da ilha, foco, contraste, toques */
+.isle-pause{display:grid!important;right:2px;bottom:6%;z-index:4}
+.isle-stage.paused,.isle-stage.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.isle-pause{display:none!important}}
+.rev-note{color:#f6efe4cc}
+.rev .stars{color:#9a6b00}
+:focus-visible{outline:3px solid #2a2118;outline-offset:2px}
+.contact :focus-visible,.reviews :focus-visible,.lbox :focus-visible{outline-color:#fffaf2}
+.contact-list a{display:inline-block;padding:10px 0}
+.st-more,.rev .more{min-height:44px}
+@media (max-width:860px){.guide h3 .gt{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:1;cursor:pointer}}

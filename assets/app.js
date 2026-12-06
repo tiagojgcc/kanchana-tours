@@ -73,7 +73,7 @@
     dambulla: { n: 'Dambulla', x: 123.9, y: 214.0, a: 'l' },
     polonnaruwa: { n: 'Polonnaruwa', x: 158.5, y: 206.0, a: 'r' },
     trincomalee: { n: 'Trincomalee', x: 179.8, y: 141.3, a: 'r' },
-    kalpitiya: { n: 'Kalpitiya', x: 33.0, y: 186.0, a: 'r' },
+    kalpitiya: { n: 'Kalpitiya', x: 36.0, y: 176.0, a: 'r' },
     wilpattu: { n: 'Wilpattu', x: 62.0, y: 160.0, a: 't' },
     jaffna: { n: 'Jaffna', x: 60.4, y: 33.9, a: 'r' },
     pinnawala: { n: 'Pinnawala', x: 97.8, y: 270.0, a: 't' },
@@ -327,6 +327,9 @@
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault(); i = (i + (e.key === 'ArrowRight' ? 1 : REGIONS.length - 1)) % REGIONS.length;
       region = REGIONS[i][0]; renderGuide(); document.getElementById('rt-' + region).focus();
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault(); i = e.key === 'Home' ? 0 : REGIONS.length - 1;
+      region = REGIONS[i][0]; renderGuide(); document.getElementById('rt-' + region).focus();
     }
   });
 
@@ -381,6 +384,7 @@
     lang = LANGS.indexOf(l) >= 0 ? l : 'en';
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : lang;
     document.title = T('doc.title');
+    var md = document.querySelector('meta[name=description]'); if (md && T('doc.desc')) md.content = T('doc.desc');
     document.querySelectorAll('[data-i18n]').forEach(function (e) { e.innerHTML = T(e.getAttribute('data-i18n')); });
     document.querySelectorAll('.chip[data-preset], .hchip').forEach(function (c) { var t = c.textContent.split(' · '); if (t.length === 2) { c.innerHTML = '<span></span> <small></small>'; c.firstChild.textContent = t[0]; c.lastChild.textContent = t[1]; } });
     document.querySelectorAll('[data-i18n-alt]').forEach(function (e) { e.alt = T(e.getAttribute('data-i18n-alt')); });
@@ -559,10 +563,13 @@ document.addEventListener('click', function (e) {
   var imgs = st.querySelectorAll('.isle-clip img'), lab = st.querySelector('.isle-lab'), pin = st.querySelector('.isle-pin');
   var S = [['Ella', 62, 76, 6000], ['Sigiriya', 49, 48, 3400], ['Dambulla', 44.5, 50.4, 3400], ['Polonnaruwa', 60, 48.4, 3400], ['Kandy', 44, 65, 3400], ['Nuwara Eliya', 50.5, 73.7, 3400], ['Udawalawe', 55, 86, 3400]], i = 0;
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || imgs.length < 2) return;
+  /* botão para parar a ilha (as fotos e o movimento) */
+  var paused = false, ipb = st.querySelector('.isle-pause');
+  if (ipb) ipb.onclick = function () { paused = !paused; ipb.setAttribute('aria-pressed', String(paused)); st.classList.toggle('paused', paused); };
   function next() {
     var n = (i + 1) % imgs.length;
     load(n); load((n + 1) % imgs.length);
-    if (!document.hidden && scrollY < innerHeight * .8 && imgs[n].complete && imgs[n].naturalWidth) {
+    if (!paused && !document.hidden && scrollY < innerHeight * .8 && imgs[n].complete && imgs[n].naturalWidth) {
       imgs[i].classList.remove('on'); imgs[n].classList.add('on'); i = n;
       lab.classList.add('sw'); pin.style.left = S[i][1] + '%'; pin.style.top = S[i][2] + '%';
       setTimeout(function () { lab.textContent = S[i][0]; lab.classList.remove('sw'); }, 380);
@@ -576,7 +583,7 @@ document.addEventListener('click', function (e) {
 
 /* telemóvel: guia dos lugares fechado, história resumida */
 (function () {
-  var g = document.getElementById('guide'), h = g && g.querySelector('h3'), mq = matchMedia('(max-width:860px)');
+  var g = document.getElementById('guide'), h = g && (g.querySelector('h3 .gt') || g.querySelector('h3')), mq = matchMedia('(max-width:860px)');
   if (h) {
     var c = document.createElement('i'); c.className = 'chev'; c.setAttribute('aria-hidden', 'true');
     function chev() { if (!h.contains(c)) h.appendChild(c); }
@@ -599,7 +606,7 @@ document.addEventListener('click', function (e) {
   function poster() { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } }
   if (!('IntersectionObserver' in window)) { poster(); return; }
   var po = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { poster(); po.disconnect(); } }, { rootMargin: '900px 0px' }); po.observe(v);
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { poster(); v.controls = true; return; }
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .5 }).observe(v);
 })();
 
