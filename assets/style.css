@@ -177,7 +177,7 @@ section.wrap{padding-left:22px;padding-right:22px}
 .pin.base .dot{fill:var(--tea);stroke:var(--paper)}
 .presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .chip{border:1px solid #00534e55;background:var(--paper);color:var(--tea);border-radius:999px;padding:8px 14px;font:600 .85rem var(--sans);cursor:pointer}
-.chip:hover{background:var(--tea);color:var(--paper)}
+@media (hover:hover){.chip:hover{background:var(--tea);color:var(--paper)}}
 .fields{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
 .fields label{display:grid;gap:6px;font-size:.85rem;color:var(--ink-2);font-weight:600}
 .fields input{font:1rem var(--sans);padding:11px 12px;border:1px solid #2a211833;border-radius:12px;background:#fff;color:var(--ink);width:100%}
@@ -756,7 +756,7 @@ html{scroll-padding-bottom:calc(var(--sh) + 16px)}
 .hchip{border:1px solid #00534e59;background:var(--paper);color:var(--tea);border-radius:999px;padding:9px 14px;font:600 .86rem var(--sans);cursor:pointer;transition:background .2s,color .2s}
 .hchip small{font:inherit;font-weight:500;opacity:.8}
 .hchip small::before{content:"· "}
-.hchip:hover{background:var(--tea);color:#fff}
+@media (hover:hover){.hchip:hover{background:var(--tea);color:#fff}}
 @media (max-width:860px){
   .hero-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -22px;padding:2px 22px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
   .hero-chips::-webkit-scrollbar{display:none}
@@ -790,7 +790,7 @@ html{scroll-padding-bottom:calc(var(--sh) + 16px)}
 .gcard h4{margin:0;font:700 1.12rem var(--serif);color:var(--ink)}
 .gcard p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5;flex:1}
 .gadd{align-self:flex-start;margin-top:6px;border:1px solid var(--tea);background:transparent;color:var(--tea);border-radius:999px;padding:8px 14px;font:600 .84rem var(--sans);cursor:pointer;min-height:38px}
-.gadd:hover{background:var(--tea);color:#fff}
+@media (hover:hover){.gadd:hover{background:var(--tea);color:#fff}}
 .gcard.on{border-color:#00534e66;background:#f0f6f5}
 .gadd[aria-pressed="true"]{background:var(--tea);color:#fff}
 @media (max-width:860px){
@@ -1126,3 +1126,16 @@ html[lang=si] .allp .topbar .back{font-size:.82rem;padding:8px 12px}
 .lic-ico{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--fl-g);color:#fff;font-size:.68rem;font-weight:700;line-height:1}
 .lic-img{display:block;width:min(260px,70%);height:auto;margin:4px 0 14px;border-radius:10px;box-shadow:0 6px 18px #2a211826}
 @media (max-width:860px){.presets .chip:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* v25: correções da revisão */
+@media (max-width:440px){.stops .nights{grid-column:2/-1;grid-row:2}.stops .rm{grid-column:4;grid-row:1}}
+@media (max-width:860px){.mnav:not([hidden]){max-height:calc(100svh - 90px);overflow-y:auto;overscroll-behavior:contain}.lang-sel{font-size:16px}}
+@media (max-width:700px){:root{--sh:0px}.kstrip{display:none}.wa-pill{bottom:calc(env(safe-area-inset-bottom) + 14px)}}
+.wa-pill::before{content:none}
+.people-note{grid-column:1/-1;display:block;font:500 .85rem/1.4 var(--sans);color:var(--cinnamon-ink,#7a1232);margin-top:-4px}
+.people-note[hidden]{display:none}
+/* v25: na abertura, o WhatsApp é o botão principal */
+.hero .cta-row .btn-wa-o{order:-1;background:var(--fl-g,#00534e);border-color:var(--fl-g,#00534e);color:#fff;box-shadow:0 8px 22px #00534e40}
+.hero .cta-row .btn-wa-o:hover{background:#003f3b;color:#fff}
+.hero .cta-row .btn-plan{background:transparent!important;color:var(--fl-g,#00534e);border:2px solid var(--fl-g,#00534e);box-shadow:none!important}
+.hero .cta-row .btn-plan:hover{background:var(--fl-g,#00534e)!important;color:#fff}

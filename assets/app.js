@@ -265,12 +265,16 @@
     }
     document.getElementById('empty').hidden = route.length > 0;
     var n = route.reduce(function (s, r) { return s + r.nights; }, 0);
-    document.getElementById('total').textContent = route.length ? T('plan.total').replace('{n}', n).replace('{d}', n + 1) : '';
+    document.getElementById('total').textContent = route.length ? (n === 1 ? T('plan.total').replace(T('plan.nights'), T('plan.night')) : T('plan.total')).replace('{n}', n).replace('{d}', n + 1) : '';
     document.getElementById('clear').hidden = !route.length;
     var send = document.getElementById('sendPlan');
-    send.classList.toggle('disabled', !route.length);
-    if (route.length) { send.href = waLink(planMessage(n)); send.removeAttribute('aria-disabled'); send.removeAttribute('tabindex'); }
-    else { send.removeAttribute('href'); send.setAttribute('aria-disabled', 'true'); send.setAttribute('tabindex', '-1'); }
+    /* sem paragens o botão não fica morto: abre uma mensagem simples */
+    var sl = send.querySelector('span');
+    send.classList.remove('disabled'); send.removeAttribute('aria-disabled'); send.removeAttribute('tabindex');
+    if (route.length) { send.href = waLink(planMessage(n)); sl.textContent = T('plan.send'); }
+    else { send.href = waLink(simpleMsg('hello')); sl.textContent = T('cta.wa'); }
+    var pp = document.getElementById('pPeople'), pn = document.getElementById('peopleNote');
+    if (pp && pn) pn.hidden = !(+pp.value > 6);
     renderGuide();
   }
 
@@ -498,7 +502,9 @@
   });
   var q = new URLSearchParams(location.search).get('lang');
   var saved = null; try { saved = localStorage.getItem('kt-lang'); } catch (e) {}
-  setLang(LANGS.indexOf(q) >= 0 ? q : (saved || 'en'));
+  /* 1.º o link (?lang=), depois a escolha guardada, depois a língua do telemóvel */
+  var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase();
+  setLang(LANGS.indexOf(q) >= 0 ? q : (LANGS.indexOf(saved) >= 0 ? saved : (LANGS.indexOf(nav) >= 0 ? nav : 'en')));
   vanMotion();
   reveal();
   /* desempenho: as pequenas animações da faixa só correm enquanto se faz scroll */
