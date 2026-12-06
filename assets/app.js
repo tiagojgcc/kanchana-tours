@@ -73,6 +73,8 @@
     dambulla: { n: 'Dambulla', x: 123.9, y: 214.0, a: 'l' },
     polonnaruwa: { n: 'Polonnaruwa', x: 158.5, y: 206.0, a: 'r' },
     trincomalee: { n: 'Trincomalee', x: 179.8, y: 141.3, a: 'r' },
+    kalpitiya: { n: 'Kalpitiya', x: 33.0, y: 186.0, a: 'r' },
+    wilpattu: { n: 'Wilpattu', x: 62.0, y: 160.0, a: 't' },
     jaffna: { n: 'Jaffna', x: 60.4, y: 33.9, a: 'r' },
     pinnawala: { n: 'Pinnawala', x: 97.8, y: 270.0, a: 't' },
     kandy: { n: 'Kandy', x: 122.5, y: 270.9, a: 'r' },
@@ -93,6 +95,7 @@
     hist: [['negombo', 1], ['anuradhapura', 2], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2]],
     surf: [['bentota', 1], ['galle', 1], ['mirissa', 2], ['hiriketiya', 3], ['ella', 2]],
     surfe: [['negombo', 1], ['trincomalee', 3], ['arugam', 4], ['ella', 1]],
+    dolph: [['kalpitiya', 2], ['wilpattu', 1], ['anuradhapura', 2], ['sigiriya', 2], ['dambulla', 0]],
     wild: [['negombo', 1], ['sigiriya', 2], ['kandy', 1], ['nuwaraeliya', 1], ['ella', 1], ['udawalawe', 1], ['yala', 2]],
     tiago: [['negombo', 1], ['sigiriya', 2], ['polonnaruwa', 0], ['dambulla', 0], ['kandy', 2], ['nuwaraeliya', 0], ['ella', 2],
             ['yala', 1], ['hiriketiya', 2], ['mirissa', 2], ['galle', 0], ['colombo', 1]]
@@ -276,8 +279,8 @@
     ['culture', ['sigiriya', 'dambulla', 'polonnaruwa', 'anuradhapura']],
     ['hills', ['kandy', 'nuwaraeliya', 'ella', 'pinnawala']],
     ['south', ['galle', 'mirissa', 'hiriketiya', 'bentota']],
-    ['parks', ['yala', 'udawalawe']],
-    ['west', ['negombo', 'colombo']],
+    ['parks', ['yala', 'udawalawe', 'wilpattu']],
+    ['west', ['negombo', 'colombo', 'kalpitiya']],
     ['ne', ['trincomalee', 'arugam', 'jaffna']]
   ];
   var region = 'culture';
