@@ -555,6 +555,7 @@ document.addEventListener('click', function (e) {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches || imgs.length < 2) return;
   function next() {
     var n = (i + 1) % imgs.length;
+    load(n); load((n + 1) % imgs.length);
     if (!document.hidden && scrollY < innerHeight * .8 && imgs[n].complete && imgs[n].naturalWidth) {
       imgs[i].classList.remove('on'); imgs[n].classList.add('on'); i = n;
       lab.classList.add('sw'); pin.style.left = S[i][1] + '%'; pin.style.top = S[i][2] + '%';
@@ -562,7 +563,9 @@ document.addEventListener('click', function (e) {
     }
     setTimeout(next, S[i][3]);
   }
-  setTimeout(function () { [].forEach.call(imgs, function (im) { if (im.dataset.src) im.src = im.dataset.src; }); setTimeout(next, 3000); }, 2500);
+  /* cada foto só é pedida quando está quase a aparecer, para não atrasar as outras */
+  function load(k) { var im = imgs[k]; if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }
+  setTimeout(function () { load(1); setTimeout(next, 3000); }, 2500);
 })();
 
 /* telemóvel: guia dos lugares fechado, história resumida */
