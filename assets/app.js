@@ -585,7 +585,11 @@ document.addEventListener('click', function (e) {
 
 /* clip do Kan a conduzir: só toca quando está à vista */
 (function () {
-  var v = document.querySelector('.gvid'); if (!v || !('IntersectionObserver' in window)) return;
+  var v = document.querySelector('.gvid'); if (!v) return;
+  /* a imagem de capa só é pedida quando o vídeo se aproxima do ecrã */
+  function poster() { if (v.dataset.poster) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); } }
+  if (!('IntersectionObserver' in window)) { poster(); return; }
+  var po = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { poster(); po.disconnect(); } }, { rootMargin: '900px 0px' }); po.observe(v);
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .5 }).observe(v);
 })();
